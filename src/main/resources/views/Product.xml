@@ -50,6 +50,7 @@
         </panel>
     
          <field name="activeCompany" readonly="true"  />
+         
       </panel>
     </panel>
   </form>
@@ -75,7 +76,7 @@
      <field name="activeCompany" expr="eval:__user__.activeCompany"   if="__user__.activeCompany != null"/>
 
  <field name="productCategory" expr="eval: _productCategory"/>
- 
+
   </action-record>
 
 

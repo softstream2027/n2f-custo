@@ -14,9 +14,7 @@
    <menuitem name="n2f-validate-expense" title="Expenses to Validate"
     action="expense.validate" tag-style="default"
     tag-get="com.axelor.apps.hr.web.expense.ExpenseController:expenseValidateMenuTag()" order="100"/>
-
-  <menuitem name="n2f-ventilate-expense"   title="Expenses to Ventilate"
-    action="expense.ventilate" tag-count="true" order="200"/>
+ 
 
       <menuitem name="n2f-historic-expense"   title="Historic team Expenses"
     action="expense.historic" order="300"/>

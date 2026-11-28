@@ -27,6 +27,14 @@
     </extend>
   </form>
  
+
+   <action-attrs id="ndf-action-expense-line-attrs-set-product-domain" name="action-expense-line-attrs-set-product-domain">
+  
+    <attribute for="expenseProduct" name="domain"       expr="self.activeCompany IN(0,${expense?.company?.id}) AND self.productTypeSelect = 'service' and self.dtype = 'Product'  "   />
+
+  </action-attrs>
+
+
  
 </object-views>
 
