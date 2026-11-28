@@ -45,6 +45,8 @@ public class NdfExpenseLimitServiceImpl extends ExpenseLimitServiceImpl {
       BigDecimal maxAmount = expense.getCompany().getMaxAmount();
 
     Period period = expense.getPeriod();
+    erreur si  expense.getPeriod() est null
+    voir l ancien version avec fiscal year
 
     LocalDate fromDate = period.getFromDate();
     LocalDate toDate = period.getToDate();
