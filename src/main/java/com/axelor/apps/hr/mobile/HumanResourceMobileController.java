@@ -682,6 +682,13 @@ public class HumanResourceMobileController {
   @Transactional
   public void getKilometricAllowParam(ActionRequest request, ActionResponse response) {
     List<Map<String, String>> dataList = new ArrayList<>();
+
+     Map<String, String> map0 = new HashMap<>();
+        map0.put("name", "3 – automobile");
+        map0.put("id", "2");
+        dataList.add(map0);
+
+        
     try {
       User user = AuthUtils.getUser();
       List<EmployeeVehicle> employeeVehicleList =
