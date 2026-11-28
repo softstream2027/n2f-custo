@@ -26,7 +26,9 @@ import java.util.Collections;
 import java.util.List;
 import com.axelor.apps.hr.service.KilometricExpenseServiceImpl;
 import com.axelor.apps.hr.service.KilometricLogService;
- 
+ import com.axelor.auth.AuthUtils;
+import com.axelor.auth.db.User;
+
 public class NdfKilometricExpenseServiceImpl extends KilometricExpenseServiceImpl {
 
   @Inject
@@ -46,9 +48,15 @@ public class NdfKilometricExpenseServiceImpl extends KilometricExpenseServiceImp
       throws AxelorException {
  
       
-    Company company = expenseLine.getExpense().getCompany();
+    Company company = null;
+    if(expenseLine.getExpense()!=null)
+        company = expenseLine.getExpense().getCompany();
+else{
+User user = AuthUtils.getUser();
+   company = user.getActiveCompany();
+}
 
-   
+
     KilometricAllowanceRate allowance =
         expenseLine.getKilometricAllowParam() != null
             ? kilometricAllowanceRateRepository
