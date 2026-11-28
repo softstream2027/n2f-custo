@@ -45,14 +45,8 @@ public class NdfKilometricExpenseServiceImpl extends KilometricExpenseServiceImp
   public BigDecimal computeKilometricExpense(ExpenseLine expenseLine, Employee employee)
       throws AxelorException {
  
-    EmploymentContract mainEmploymentContract = employee.getMainEmploymentContract();
-    if (mainEmploymentContract == null || mainEmploymentContract.getPayCompany() == null) {
-      throw new AxelorException(
-          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
-          I18n.get(HumanResourceExceptionMessage.EMPLOYEE_CONTRACT_OF_EMPLOYMENT),
-          employee.getName());
-    }
-    Company company = mainEmploymentContract.getPayCompany();
+      
+    Company company = expenseLine.getExpense().getCompany();
 
    
     KilometricAllowanceRate allowance =

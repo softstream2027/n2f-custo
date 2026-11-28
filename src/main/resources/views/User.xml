@@ -10,6 +10,10 @@
     <field name="blocked"/>
     <field name="activateOn" readonly="true"  />
     <field name="expiresOn" readonly="true"  />
+
+    <field name="mobilePhone"   />
+    <field name="email" readonly="true" />
+
   </grid>
  
    <form name="ndf-user-form"   title="User" model="com.axelor.auth.db.User" canNew="false" canDelete="false" >
@@ -20,6 +24,8 @@
     <field name="blocked"/>
     <field name="activateOn" readonly="true"  />
     <field name="expiresOn" readonly="true"  />
+     <field name="mobilePhone"   />
+    <field name="email" readonly="true" />
  </panel>
   </form>
 

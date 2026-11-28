@@ -5,12 +5,19 @@
  
   <form name="ndf-company-form" title="Company" model="com.axelor.apps.base.db.Company"
       canNew="false" canDelete="false" >
+
+      <panel name="logoPanel" colSpan="4">
+      <field name="logo" widget="Image"/> 
+    </panel>
+
       <panel name="mainPanel">
     <field name="name" readonly="true" />
-
+      <field name="code"  />
+ <field name="maxAmount"/>
       <field name="currency" canEdit="false" form-view="currency-form"  grid-view="currency-grid"/>
 
-      <field name="maxAmount"/>
+     
+      <field name="address" colSpan="12" canNew="true" form-view="address-form" grid-view="address-grid"/>
  </panel>
   </form>
 
