@@ -19,7 +19,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-package com.axelor.apps.hr.service.KilometricLogServiceImpl;
+import com.axelor.apps.hr.service.KilometricLogServiceImpl;
 
 public class NdfKilometricLogServiceImpl extends KilometricLogServiceImpl {
 
