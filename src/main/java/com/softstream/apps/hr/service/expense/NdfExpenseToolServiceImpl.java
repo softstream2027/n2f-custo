@@ -81,19 +81,30 @@ public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
           I18n.get(HumanResourceExceptionMessage.EXPENSE_LINE_CURRENCY_NOT_EQUAL));
     }
 
-     List<LocalDate> dates =
-        expenseLineList.stream()
-            .map(ExpenseLine::getExpenseDate)
-            .filter(Objects::nonNull)
-            .collect(Collectors.toList());
+   Set<YearMonth> lineMonths =
+      expenseLineList.stream()
+          .map(ExpenseLine::getExpenseDate)
+          .filter(Objects::nonNull)
+          .map(YearMonth::from)
+          .collect(Collectors.toSet());
 
-    // Toutes les dates doivent appartenir au même mois (période)
-    Set<YearMonth> months = dates.stream().map(YearMonth::from).collect(Collectors.toSet());
-    if (months.size() > 1) {
-      throw new AxelorException(
-          TraceBackRepository.CATEGORY_INCONSISTENCY,
-          I18n.get("Toutes les lignes de la note de frais doivent appartenir au même mois."));
-    }
+  // 1. Toutes les lignes dans le même mois
+  if (lineMonths.size() > 1) {
+    throw new AxelorException(
+        TraceBackRepository.CATEGORY_INCONSISTENCY,
+        I18n.get("Toutes les lignes de la note de frais doivent appartenir au même mois."));
+  }
+
+  // 2. Ce mois doit être celui de la date du parent (moveDate)
+  LocalDate moveDate = expense.getMoveDate();
+  if (moveDate != null
+      && !lineMonths.isEmpty()
+      && !lineMonths.contains(YearMonth.from(moveDate))) {
+    throw new AxelorException(
+        TraceBackRepository.CATEGORY_INCONSISTENCY,
+        I18n.get(
+            "Les dates des lignes doivent appartenir au même mois que la date de la note de frais."));
+  }
 
   }
 
