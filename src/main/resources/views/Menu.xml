@@ -69,5 +69,11 @@
 
   <menuitem name="n2f-admin-root-general-currency"    title="Currencies" action="admin.root.general.currency" order="700"/>
 
+  <menuitem name="n2f-account-conf-payment-payment-mode"      title="Payment modes" action="account.conf.payment.payment.mode" order="800"/>
+    
+  <menuitem name="n2f-account-conf-financial-tax"   title="Taxes"    action="account.conf.financial.tax" order="900"/>
+    
+      <menuitem name="n2f-fleet-root-vehicle" title="Vehicle" action="fleet.root.vehicle"  order="1000"/>
+
 
 </object-views>

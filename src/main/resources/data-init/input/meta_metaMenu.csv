@@ -6,3 +6,6 @@
 "n2f-product-root-service";"n2f manager"
 "n2f-admin-root-user-company";"n2f manager"
 "n2f-admin-root-general-currency";"n2f manager"
+"n2f-account-conf-payment-payment-mode";"n2f manager"
+"n2f-account-conf-financial-tax";"n2f manager"
+"n2f-fleet-root-vehicle";"n2f manager"
