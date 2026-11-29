@@ -35,7 +35,7 @@ import com.axelor.apps.hr.service.expense.ExpenseToolServiceImpl;
 public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
  
   @Inject
-  public ExpenseToolServiceImpl(
+  public NdfExpenseToolServiceImpl(
       AppBaseService appBaseService,
       ExpenseLineService expenseLineService,
       SequenceService sequenceService,
