@@ -55,3 +55,8 @@
 "perm.n2f.User.rw.own";"com.axelor.auth.db.User";"x";"x";"";"";"";"self.id = ?";"__user__.id"
 "perm.n2f.manager.Company";"com.axelor.apps.base.db.Company";"x";"x";"";"";"";"self.id = ?";"__user__.activeCompany?.id"
 "perm.n2f.user.Company.r";"com.axelor.apps.base.db.Company";"x";"";"";"";"";"self.id = ?";"__user__.activeCompany?.id"
+"perm.n2f.manager.PaymentMode";"com.axelor.apps.account.db.PaymentMode";"x";"x";"x";"";"";"";""
+"perm.n2f.manager.AccountManagement";"com.axelor.apps.account.db.AccountManagement";"x";"x";"x";"";"";"";""
+"perm.n2f.manager.Tax";"com.axelor.apps.account.db.Tax";"x";"x";"x";"";"";"";""
+"perm.n2f.manager.TaxLine";"com.axelor.apps.account.db.TaxLine";"x";"x";"x";"";"";"";""
+"perm.n2f.manager.Fleet.all";"com.axelor.apps.fleet.db.*";"x";"x";"x";"";"";"";""
