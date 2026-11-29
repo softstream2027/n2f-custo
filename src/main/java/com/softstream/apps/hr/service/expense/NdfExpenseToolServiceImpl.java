@@ -81,6 +81,15 @@ public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
           I18n.get(HumanResourceExceptionMessage.EXPENSE_LINE_CURRENCY_NOT_EQUAL));
     }
 
+    
+    if (expense.getGeneralExpenseLineList() != null) {
+      expenseLineList.addAll(expense.getGeneralExpenseLineList());
+    }
+    if (expense.getKilometricExpenseLineList() != null) {
+      expenseLineList.addAll(expense.getKilometricExpenseLineList());
+    }
+
+
    Set<YearMonth> lineMonths =
       expenseLineList.stream()
           .map(ExpenseLine::getExpenseDate)
