@@ -34,15 +34,17 @@ public class NdfKilometricLogServiceImpl extends KilometricLogServiceImpl {
  @Transactional(rollbackOn = {Exception.class})
   public void updateKilometricLog(ExpenseLine expenseLine, Employee employee)
       throws AxelorException {
+        /*
+        souci lors de delete des notes de frais
     KilometricLog log = getOrCreateKilometricLog(employee, expenseLine.getExpenseDate(),expenseLine.getExpense().getPeriod().getYear());
     if (log.getExpenseLineList() == null || !log.getExpenseLineList().contains(expenseLine)) {
       log.addExpenseLineListItem(expenseLine);
     }
     computeKilometricLogDistance(log);
-    kilometricLogRepository.save(log);
+    kilometricLogRepository.save(log);*/
   }
 
- 
+ /*
  protected KilometricLog getOrCreateKilometricLog(Employee employee, LocalDate date,Year year )
       throws AxelorException {
 
@@ -51,10 +53,10 @@ public class NdfKilometricLogServiceImpl extends KilometricLogServiceImpl {
     if (log != null) {
       return log;
     }
-     
- 
-
+    
     return createKilometricLog(employee, new BigDecimal("0.00"), year);
   }
+  */
+
  
 }
