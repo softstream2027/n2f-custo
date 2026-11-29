@@ -66,20 +66,23 @@ public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
         expenseLineToolService);
   }
 
- 
  @Override
-  protected void updateMoveDate(Expense expense)   {
-    List<ExpenseLine> expenseLines = new ArrayList<>();
+ protected void checkCurrency(Expense expense, List<ExpenseLine> expenseLineList)
+      throws AxelorException {
+    Set<Currency> currencySet =
+        expenseLineList.stream().map(ExpenseLine::getCurrency).collect(Collectors.toSet());
+    Optional<Currency> expenseLineCurrency = currencySet.stream().findFirst();
 
-    if (expense.getGeneralExpenseLineList() != null) {
-      expenseLines.addAll(expense.getGeneralExpenseLineList());
-    }
-    if (expense.getKilometricExpenseLineList() != null) {
-      expenseLines.addAll(expense.getKilometricExpenseLineList());
+    if (hasSeveralCurrencies(expenseLineList)
+        || (expenseLineCurrency.isPresent()
+            && !expense.getCurrency().equals(expenseLineCurrency.get()))) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_INCONSISTENCY,
+          I18n.get(HumanResourceExceptionMessage.EXPENSE_LINE_CURRENCY_NOT_EQUAL));
     }
 
-    List<LocalDate> dates =
-        expenseLines.stream()
+     List<LocalDate> dates =
+        expenseLineList.stream()
             .map(ExpenseLine::getExpenseDate)
             .filter(Objects::nonNull)
             .collect(Collectors.toList());
@@ -92,7 +95,10 @@ public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
           I18n.get("Toutes les lignes de la note de frais doivent appartenir au même mois."));
     }
 
-    expense.setMoveDate(dates.stream().max(LocalDate::compareTo).orElse(null));
   }
+
+ 
+
+ 
 
 }
