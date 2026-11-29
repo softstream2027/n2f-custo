@@ -31,6 +31,19 @@ import java.util.stream.Collectors;
 import org.apache.commons.collections.CollectionUtils;
 import com.axelor.apps.hr.service.expense.ExpenseToolServiceImpl;
 
+import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import com.axelor.apps.hr.service.expense.ExpenseLineToolService;
+import com.axelor.apps.hr.service.expense.ExpenseComputationService;
+import com.axelor.apps.hr.service.expense.ExpenseLineService;
+
 @Singleton
 public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
  
@@ -55,7 +68,7 @@ public class NdfExpenseToolServiceImpl extends ExpenseToolServiceImpl {
 
  
  @Override
-  protected void updateMoveDate(Expense expense) throws AxelorException {
+  protected void updateMoveDate(Expense expense)   {
     List<ExpenseLine> expenseLines = new ArrayList<>();
 
     if (expense.getGeneralExpenseLineList() != null) {
