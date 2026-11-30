@@ -40,12 +40,12 @@ public class NdfExpenseCreateServiceImpl extends ExpenseCreateServiceImpl {
     if (period != null) {
       expense.setPeriod(period);
     } 
-    /*
+    
     else {
       Period companyPeriod = getCompanyPeriod(company);
       expense.setPeriod(companyPeriod);
     }
-    */
+    
   }
  
 
