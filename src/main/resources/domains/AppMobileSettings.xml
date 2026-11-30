@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="studio" package="com.axelor.studio.db"/>
+
+  <entity name="AppMobileSettings" cacheable="true">
+
+    <boolean name="isHRAppEnabled" title="HR" default="true"/>
+
+    <boolean name="isEditionOfDateAllowed" title="Allow edition of date" default="true"/>
+
+<boolean name="isLineCreationOfExpenseDetailsAllowed"       title="Allow line creation of expense details" default="true"/>
+
+
+    <boolean name="isMultiCurrencyEnabled" title="Activate multi currency" default="true"/>
+
+    <boolean name="isLoginUserQrcodeEnabled" title="Use qrCode for user connection"       default="true"   help="Allows users to fill in the username field on the login page with the qr code present on the user's form view."/>
+
+<boolean name="isKilometricExpenseLineAllowed" title="Allow kilometric expenses"       default="true"/>
+
+<boolean name="isManualCreationOfExpenseAllowed"       title="Allow manual creation of expense" default="true"/>
+
+  </entity>
+</domain-models>
