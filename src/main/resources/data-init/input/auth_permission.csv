@@ -60,3 +60,4 @@
 "perm.n2f.manager.Tax";"com.axelor.apps.account.db.Tax";"x";"";"";"";"";"";""
 "perm.n2f.manager.TaxLine";"com.axelor.apps.account.db.TaxLine";"x";"";"";"";"";"";""
 "perm.n2f.manager.Fleet.all";"com.axelor.apps.fleet.db.*";"x";"";"";"";"";"self.company.id = ?";"__user__.activeCompany?.id"
+"perm.n2f.Wizard.r";"com.axelor.utils.db.Wizard";"x";"";"";"";"";"";""

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
+
+
+  <!-- Fenêtre « À propos de N2F » : popup en lecture seule, sans enregistrement -->
+  <form name="n2f-about-form" title="À propos de N2F" model="com.axelor.utils.db.Wizard" width="large">
+    <panel name="n2fAboutPanel">
+      <help colSpan="12"><![CDATA[
+        <h4>N2F – Gestion des notes de frais</h4>
+        <p>Version du module : <b>n2f:1.1.0</b></p>
+        <p>Éditeur : <b>Bassem</b></p>
+        <p>
+          Site web : <a href="https://github.com/softstream2027/n2f-custo" target="_blank" rel="noopener noreferrer">https://github.com/softstream2027/n2f-custo</a><br/>
+          Support : <a href="mailto:bassem.benabbes@gmail.com">bassem.benabbes@gmail.com</a>
+        </p>
+      ]]></help>
+    </panel>
+  </form>
+
+  <!-- Ouvre le formulaire dans une popup -->
+  <action-view name="n2f-about-open" title="À propos de N2F" model="com.axelor.utils.db.Wizard">
+    <view type="form" name="n2f-about-form"/>
+    <view-param name="popup" value="true"/>
+    <view-param name="show-toolbar" value="false"/>
+    <view-param name="show-confirm" value="false"/>
+    <view-param name="popup-save" value="false"/>
+  </action-view>
+
+  <!-- Entrée de menu de premier niveau -->
+  <menuitem name="n2f-about" title="À propos de N2F" icon="info-circle" action="n2f-about-open" order="900"/>
+
+</object-views>

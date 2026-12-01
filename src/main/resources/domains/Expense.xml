@@ -10,7 +10,7 @@
 <!--
     <unique-constraint columns="period,employee"/>
 -->
-    
+
   </entity>
 
 </domain-models>
