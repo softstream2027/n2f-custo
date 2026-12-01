@@ -12,7 +12,7 @@
 
       <panel name="mainPanel">
     <field name="name" readonly="true" />
-      <field name="code"  />
+      <field name="code" title="Code Societe (CHE)"  />
  <field name="maxAmount"/>
       <field name="currency" canEdit="false" form-view="currency-form"  grid-view="currency-grid"/>
 
