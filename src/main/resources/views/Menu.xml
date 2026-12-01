@@ -80,4 +80,10 @@
       <menuitem name="n2f-fleet-root-vehicle" title="Vehicle" action="fleet.root.vehicle"  order="1000" parent="n2f-menu-configuration" />
 
 
+
+  <!-- Entrée de menu de premier niveau -->
+  <menuitem name="n2f-about" title="À propos de N2F" icon="info-circle" action="n2f-about-open" order="9000"/>
+
+
+
 </object-views>

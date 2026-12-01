@@ -28,7 +28,4 @@
     <view-param name="popup-save" value="false"/>
   </action-view>
 
-  <!-- Entrée de menu de premier niveau -->
-  <menuitem name="n2f-about" title="À propos de N2F" icon="info-circle" action="n2f-about-open" order="900"/>
-
 </object-views>
