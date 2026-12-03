@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <object-views xmlns="http://axelor.com/xml/ns/object-views"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
 
-    <!-- 1. Définition de l'action qui filtre la grille -->
+    <!-- 1. L'action (syntaxe JPQL corrigée) -->
     <action-attrs name="ndf-action-filter-account-management-domain">
         <attribute name="domain" for="accountManagementList" 
                    expr="eval: &quot;self.typeSelect = 1 AND self.company = :__user__.activeCompany&quot;"/>
@@ -13,9 +12,8 @@
     <form name="product-family-form" title="Accounting family" id="ndf-product-family-form" extension="true"
           model="com.axelor.apps.base.db.ProductFamily" width="large">
 
-        <!-- On cible le champ one-to-many à l'intérieur du panneau -->
-        <extend target="//field[@name='accountManagementList']">
-            <!-- On déclenche l'action au chargement du formulaire -->
+        <!-- On cible le panel-related au lieu du field -->
+        <extend target="//panel-related[@name='accountManagementListPanel']">
             <attribute name="onLoad" value="ndf-action-filter-account-management-domain"/>
         </extend>
 
