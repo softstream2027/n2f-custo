@@ -62,5 +62,6 @@
 "perm.n2f.manager.Fleet.all";"com.axelor.apps.fleet.db.*";"x";"";"";"";"";"self.company.id = ?";"__user__.activeCompany?.id"
 "perm.n2f.Wizard.r";"com.axelor.utils.db.Wizard";"x";"";"";"";"";"";""
 "perm.n2f.manager.Journal";"com.axelor.apps.account.db.Journal";"x";"x";"";"";"";"";""
-"perm.n2f.manager.ProductFamily";"com.axelor.apps.base.db.ProductFamily";"x";"x";"";"";"";"";""
-"perm.n2f.manager.Account";"com.axelor.apps.account.db.Account";"x";"x";"";"";"";"self.company.id = ?";"__user__.activeCompany?.id"
+"perm.n2f.manager.ProductFamily";"com.axelor.apps.base.db.ProductFamily";"x";"x";"x";"";"";"";""
+"perm.n2f.manager.Account";"com.axelor.apps.account.db.Account";"x";"x";"x";"";"";"self.company.id = ?";"__user__.activeCompany?.id"
+"perm.n2f.manager.MoveLine";"com.axelor.apps.account.db.MoveLine";"x";"x";"x";"";"";;
