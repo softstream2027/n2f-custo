@@ -80,6 +80,13 @@
       <menuitem name="n2f-fleet-root-vehicle" title="Vehicle" action="fleet.root.vehicle"  order="1000" parent="n2f-menu-configuration" />
 
 
+       <menuitem name="n2f-account-conf-financial-account" parent="n2f-menu-configuration"     title="Financial Accounts" action="account.conf.financial.account" order="1100"/>
+
+
+  <menuitem name="n2f-account-conf-financial-journal" parent="n2f-menu-configuration"     title="Journals" action="account.conf.financial.journal" order="1200"/>
+
+  <menuitem name="n2f-referential-conf-product-family" parent="n2f-menu-configuration"    title="Product accounting families" action="referential.conf.product.family" order="1300"/>
+
 
   <!-- Entrée de menu de premier niveau -->
   <menuitem name="n2f-about" title="À propos de N2F" icon="info-circle" action="n2f-about-open" order="9000"/>
