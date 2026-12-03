@@ -6,7 +6,7 @@
 "GBR_COA140";"Inc. Direct debit";"INC_DBT";1;2;"true";7;1;1;;;;;
 "GBR_COA160";"Inc. Cash";"INC_CSH";1;5;;;;1;;;;;
 "GBR_COA170";"Inc. Other";"INC_OTH";1;1;;;;1;;;;;
-"GBR_COA200";"Out. Wire transfer";"OUT_WT";2;9;"true";7;1;1;;;1;"/bankOrder/";
+"GBR_COA200";"Out. Wire transfer";"OUT_WT";2;9;"true";7;1;1;false;;1;"/bankOrder/";
 "GBR_COA210";"Out. Cheque";"OUT_CHQ";2;7;;;;1;;;;;
 "GBR_COA220";"Out. Credit card";"OUT_CC";2;6;;;;1;;;;;
 "GBR_COA230";"Out. Direct debit";"OUT_DBT";2;2;"true";7;1;1;;;;;
