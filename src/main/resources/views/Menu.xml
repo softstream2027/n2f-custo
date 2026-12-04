@@ -47,7 +47,7 @@
     <view type="form" name="ndf-product-form"/>
     <view-param name="limit" value="39"/>
     <view-param name="search-filters" value="products-filters"/>
-    <domain>self.activeCompany = :activeCompany AND self.isModel = :_isModel AND self.productTypeSelect = :_productTypeSelect AND self.dtype = 'Product' AND self.productFamily = :_productFamily</domain>
+    <domain>(self.activeCompany = :activeCompany or self.activeCompany.id = 1) AND self.isModel = :_isModel AND self.productTypeSelect = :_productTypeSelect AND self.dtype = 'Product' AND self.productFamily = :_productFamily</domain>
     <context name="activeCompany" expr="eval: __user__.activeCompany"/>
     <context name="_isModel" expr="false"/>
     <context name="_productTypeSelect" expr="service"/>
@@ -80,10 +80,28 @@
       <menuitem name="n2f-fleet-root-vehicle" title="Vehicle" action="fleet.root.vehicle"  order="1000" parent="n2f-menu-configuration" />
 
 
-       <menuitem name="n2f-account-conf-financial-account" parent="n2f-menu-configuration"     title="Financial Accounts" action="account.conf.financial.account" order="1100"/>
+       <menuitem name="n2f-account-conf-financial-account" parent="n2f-menu-configuration"     title="Financial Accounts" 
+       action="n2f-account.conf.financial.account" order="1100"/>
+
+       <action-view name="n2f-account.conf.financial.account" model="com.axelor.apps.account.db.Account" title="Financial Accounts">
+  <view name="account-grid" type="grid"/>
+  <view name="account-form" type="form"/>
+  <view-param name="search-filters" value="account-filters"/>
+  <domain>self.company = :activeCompany  </domain>
+<context name="activeCompany" expr="eval: __user__.activeCompany"/>
+</action-view>
 
 
-  <menuitem name="n2f-account-conf-financial-journal" parent="n2f-menu-configuration"     title="Journals" action="account.conf.financial.journal" order="1200"/>
+
+  <menuitem name="n2f-account-conf-financial-journal" parent="n2f-menu-configuration" title="Journals" action="n2f-account.conf.financial.journal" order="1200"/>
+
+     <action-view name="n2f-account.conf.financial.journal" model="com.axelor.apps.account.db.Journal" title="Journals">
+  <view name="journal-grid" type="grid"/>
+  <view name="journal-form" type="form"/>
+   <domain>self.company = :activeCompany  </domain>
+<context name="activeCompany" expr="eval: __user__.activeCompany"/>
+</action-view>
+
 
   <menuitem name="n2f-referential-conf-product-family" parent="n2f-menu-configuration"    title="Product accounting families" action="referential.conf.product.family" order="1300"/>
 
