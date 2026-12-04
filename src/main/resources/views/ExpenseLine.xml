@@ -25,6 +25,7 @@
       <insert position="after">
         <field name="currency"/>
         <field name="montantDevise"/>
+        <field name="exchangeRate"/>
          <field name="taxRate"/>
       </insert>
     </extend>
@@ -44,6 +45,7 @@
       <insert position="after">
         <field name="currency"/>
          <field name="montantDevise"/>
+         <field name="exchangeRate"/>
          <field name="taxRate"/>
         
       </insert>
@@ -69,6 +71,16 @@
     expr="eval: &quot;(self.activeCompany.id = 1 OR self.activeCompany.id = ${__parent__?.company?.id ?: 0}) AND self.productTypeSelect = 'service' AND self.dtype = 'Product'&quot;"/>
 </action-attrs>
 
+
+<action-record name="action-expense-line-record-expense-product-on-change" id="ndf-action-expense-line-record-expense-product-on-change"
+    model="com.axelor.apps.hr.db.ExpenseLine">
+    <field name="isAloneMeal" expr="eval: true" if="expenseProduct?.deductLunchVoucher"/>
+    <field name="invitedCollaboratorSet" expr="eval: null"/>
+    <field name="totalTax" expr="eval:0"/>
+
+    <field name="taxRate" expr="eval:1"/>
+
+  </action-record>
 
  
 </object-views>

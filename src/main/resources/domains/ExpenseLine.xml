@@ -9,6 +9,7 @@
  
      <decimal name="montantDevise" title="Montant en Devise" min="0" required="true"/>
     <decimal name="taxRate" title="Rate" scale="10" precision="20" initParam="true"/>
+    <decimal name="exchangeRate" title="Rate" scale="10" precision="20" initParam="true" default="1" />
 
 
   </entity>
