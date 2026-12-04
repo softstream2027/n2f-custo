@@ -31,7 +31,7 @@
 <action-attrs id="ndf-action-expense-line-attrs-set-product-domain"
               name="action-expense-line-attrs-set-product-domain">
   <attribute for="expenseProduct" name="domain"
-    expr="eval: &quot;(self.activeCompany IS NULL OR self.activeCompany.id = ${__parent__?.company?.id ?: 0}) AND self.productTypeSelect = 'service' AND self.dtype = 'Product'&quot;"/>
+    expr="eval: &quot;(self.activeCompany.id = 1 OR self.activeCompany.id = ${__parent__?.company?.id ?: 0}) AND self.productTypeSelect = 'service' AND self.dtype = 'Product'&quot;"/>
 </action-attrs>
 
 
