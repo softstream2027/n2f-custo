@@ -51,11 +51,15 @@ public class NdfExpenseLineComputeServiceImpl extends ExpenseLineComputeServiceI
     if (!Objects.equals(companyCurrency, lineCurrency)) {
       BigDecimal exchangeRate = expenseLine.getExchangeRate();
 
+
       if (exchangeRate == null || BigDecimal.ONE.compareTo(exchangeRate) == 0) {
         LocalDate date = expenseLine.getExpenseDate();
         exchangeRate = currencyService.getCurrencyConversionRate(lineCurrency, companyCurrency, date);
         expenseLine.setExchangeRate(exchangeRate);
       }
+
+      System.out.println("exchangeRate: " + exchangeRate);
+
 
       companyTotalAmount = totalAmount.multiply(exchangeRate).setScale(SCALE, RoundingMode.HALF_UP);
       companyTotalTax =
@@ -68,6 +72,9 @@ public class NdfExpenseLineComputeServiceImpl extends ExpenseLineComputeServiceI
     expenseLine.setCompanyUntaxedAmount(companyUntaxedAmount);
     expenseLine.setCompanyTotalTax(companyTotalTax);
     expenseLine.setCompanyTotalAmount(companyTotalAmount);
+
+          System.out.println("totalTax: " + totalTax);
+
   }
 
   /** TVA contenue dans un montant TTC : TTC x taux / (100 + taux). */
