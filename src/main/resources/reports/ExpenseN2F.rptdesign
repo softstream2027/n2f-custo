@@ -203,7 +203,7 @@ WHERE E.id = ?]]></xml-property>
   EL.company_total_tax AS total_tax,
   EL.company_total_amount AS total_amount,
   EL.total_amount AS fc_total,
-  PM.name AS payment_mode_name,
+  COALESCE(NULLIF(PM.name, ''), NULLIF(EPM.name, '')) AS payment_mode_name,
   EL.exchange_rate AS exchange_rate
 FROM hr_expense E
 JOIN hr_expense_line EL ON EL.expense = E.id
@@ -211,6 +211,7 @@ LEFT JOIN base_product P ON P.id = EL.expense_product
 LEFT JOIN base_currency C ON C.id = E.currency
 LEFT JOIN base_currency LC ON LC.id = EL.currency
 LEFT JOIN account_payment_mode PM ON PM.id = EL.payment_mode
+LEFT JOIN account_payment_mode EPM ON EPM.id = E.payment_mode
 WHERE E.id = ? AND EL.kilometric_expense IS NULL
 ORDER BY EL.expense_date, EL.id]]></xml-property>
         </oda-data-set>
@@ -343,7 +344,7 @@ ORDER BY l.rn]]></xml-property>
             <structure name="cachedMetaData"><list-property name="resultSet"><structure><property name="position">1</property><property name="name">payment_mode</property><property name="dataType">string</property></structure><structure><property name="position">2</property><property name="name">nb</property><property name="dataType">integer</property></structure><structure><property name="position">3</property><property name="name">ht</property><property name="dataType">decimal</property></structure><structure><property name="position">4</property><property name="name">tva</property><property name="dataType">decimal</property></structure><structure><property name="position">5</property><property name="name">ttc</property><property name="dataType">decimal</property></structure><structure><property name="position">6</property><property name="name">pct</property><property name="dataType">decimal</property></structure><structure><property name="position">7</property><property name="name">currency_code</property><property name="dataType">string</property></structure></list-property></structure>
             <property name="dataSource">Data Source</property>
             <list-property name="resultSet"><structure><property name="position">1</property><property name="name">payment_mode</property><property name="nativeName">payment_mode</property><property name="dataType">string</property><property name="nativeDataType">12</property></structure><structure><property name="position">2</property><property name="name">nb</property><property name="nativeName">nb</property><property name="dataType">integer</property><property name="nativeDataType">4</property></structure><structure><property name="position">3</property><property name="name">ht</property><property name="nativeName">ht</property><property name="dataType">decimal</property><property name="nativeDataType">2</property></structure><structure><property name="position">4</property><property name="name">tva</property><property name="nativeName">tva</property><property name="dataType">decimal</property><property name="nativeDataType">2</property></structure><structure><property name="position">5</property><property name="name">ttc</property><property name="nativeName">ttc</property><property name="dataType">decimal</property><property name="nativeDataType">2</property></structure><structure><property name="position">6</property><property name="name">pct</property><property name="nativeName">pct</property><property name="dataType">decimal</property><property name="nativeDataType">2</property></structure><structure><property name="position">7</property><property name="name">currency_code</property><property name="nativeName">currency_code</property><property name="dataType">string</property><property name="nativeDataType">12</property></structure></list-property>
-            <xml-property name="queryText"><![CDATA[SELECT COALESCE(NULLIF(PM.name, ''), 'Non renseigné') AS payment_mode,
+            <xml-property name="queryText"><![CDATA[SELECT COALESCE(NULLIF(PM.name, ''), NULLIF(EPM.name, ''), 'Non renseigné') AS payment_mode,
   COUNT(*) AS nb,
   SUM(EL.company_untaxed_amount) AS ht,
   SUM(EL.company_total_tax) AS tva,
@@ -353,9 +354,10 @@ ORDER BY l.rn]]></xml-property>
 FROM hr_expense E
 JOIN hr_expense_line EL ON EL.expense = E.id
 LEFT JOIN account_payment_mode PM ON PM.id = EL.payment_mode
+LEFT JOIN account_payment_mode EPM ON EPM.id = E.payment_mode
 LEFT JOIN base_currency C ON C.id = E.currency
 WHERE E.id = ? AND EL.kilometric_expense IS NULL
-GROUP BY COALESCE(NULLIF(PM.name, ''), 'Non renseigné')
+GROUP BY COALESCE(NULLIF(PM.name, ''), NULLIF(EPM.name, ''), 'Non renseigné')
 ORDER BY SUM(EL.company_total_amount) DESC]]></xml-property>
         </oda-data-set>
         <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="TotalsDS" id="8002">
