@@ -29,7 +29,7 @@ public class NdfBaseModule extends AxelorModule {
     bind(ExpenseCreateServiceImpl.class).to(NdfExpenseCreateServiceImpl.class);
     bind(ExpenseLineComputeServiceImpl.class).to(NdfExpenseLineComputeServiceImpl.class);
     bind(ExpenseLineController.class).to(NdfExpenseLineController.class);
-    bind(ExpenseComputationService.class).to(NdfExpenseComputationServiceImpl.class);
+    bind(ExpenseComputationServiceImpl.class).to(NdfExpenseComputationServiceImpl.class);
 
   }
 }
