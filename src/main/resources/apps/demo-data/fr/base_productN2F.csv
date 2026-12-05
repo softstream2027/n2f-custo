@@ -1,0 +1,19 @@
+importId;activeCompany.id;name;code;description;productFamily.id;productCategory.id;expense;procurementMethodSelect;unit.importId;productTypeSelect;salePrice;saleCurrency.code;purchasePrice;purchaseCurrency.code;defaultSupplierPartner.importId;startDate;endDate;saleSupplySelect;costPrice;defaultBillOfMaterial.importId;managPriceCoef;picture_fileName;isActivity;productVariantConfig.importId;costSheetGroup.importId;manageVariantPrice
+2000;1;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;NDF-2000;Frais de représentation - Direction – Repas/Restaurant/Parkomètre/Vêtement;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2001;1;Carburant;NDF-2001;Carburant;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2002;1;Parking;NDF-2002;Parking;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2003;1;Charges Administratives;NDF-2003;Charges Administratives;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2004;1;Achat marchandise de Sécurité;NDF-2004;Achat marchandise de Sécurité;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2005;1;Interventions sur alarme;NDF-2005;Interventions sur alarme;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2006;1;Télésurveillance;NDF-2006;Télésurveillance;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2007;1;Carte SIM MATOOMA;NDF-2007;Carte SIM MATOOMA;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2008;1;Divers;NDF-2008;Divers;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2009;1;Frais automobile;NDF-2009;Frais automobile;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2010;1;Charges sociales;NDF-2010;Charges sociales;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2011;1;Péage;NDF-2011;Péage;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2012;1;Fiduciaire;NDF-2012;Fiduciaire;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2013;1;Achat marchandise de Sécurité;NDF-2013;Achat marchandise de Sécurité;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2014;1;Leasing Véhicules;NDF-2014;Leasing Véhicules;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2015;1;Loyer Agence;NDF-2015;Loyer Agence;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2016;1;Abonnement Téléphone - Internet - Natel;NDF-2016;Abonnement Téléphone - Internet - Natel;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;
+2017;1;Salaire;NDF-2017;Salaire;6;14;true;;1;service;0;CHF;0;CHF;;;;3;0;;0;;;;;

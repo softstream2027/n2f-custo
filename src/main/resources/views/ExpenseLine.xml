@@ -23,11 +23,17 @@
 
     <extend target="//field[@name='expenseDate']">
       <insert position="after">
-        <field name="currency" onChange="n2f-action-expense-line-currency-on-change"  />
-        <field name="montantDevise" onChange="n2f-action-expense-line-montantDevise-on-change"/>
+        <field name="currency"   />
+        
         <field name="exchangeRate"/>
          <field name="taxRate"/>
           <field name="paymentMode"/>
+
+              <field name="companyUntaxedAmount"  />
+    <field name="companyTotalTax"  />
+    <field name="companyTotalAmount"  />
+
+
       </insert>
     </extend>
 
@@ -44,11 +50,15 @@
 
     <extend target="//field[@name='expenseDate']">
       <insert position="after">
-        <field name="currency" onChange="n2f-action-expense-line-currency-on-change"/>
-         <field name="montantDevise" onChange="n2f-action-expense-line-montantDevise-on-change"/>
-         <field name="exchangeRate"/>
+        <field name="currency"  />
+          <field name="exchangeRate"/>
          <field name="taxRate"/>
         <field name="paymentMode"/>
+
+        <field name="companyUntaxedAmount"  />
+    <field name="companyTotalTax"  />
+    <field name="companyTotalAmount"  />
+
       </insert>
     </extend>
 
@@ -72,44 +82,8 @@
     expr="eval: &quot;(self.activeCompany.id = 1 OR self.activeCompany.id = ${__parent__?.company?.id ?: 0}) AND self.productTypeSelect = 'service' AND self.dtype = 'Product'&quot;"/>
 </action-attrs>
 
-
-<action-record name="action-expense-line-record-expense-product-on-change" id="ndf-action-expense-line-record-expense-product-on-change"
-    model="com.axelor.apps.hr.db.ExpenseLine">
-    <field name="isAloneMeal" expr="eval: true" if="expenseProduct?.deductLunchVoucher"/>
-    <field name="invitedCollaboratorSet" expr="eval: null"/>
-
-    <field name="taxRate" expr="eval:8.1"/>
-    <field name="totalAmount" expr="eval:montantDevise*exchangeRate"/>
-    <field name="untaxedAmount" expr="eval:totalAmount/(1+taxRate/100)"/>
-    <field name="totalTax" expr="eval:totalAmount-untaxedAmount"/>
-
-  </action-record>
-
-
-<action-record name="n2f-action-expense-line-currency-on-change"
-    model="com.axelor.apps.hr.db.ExpenseLine">
-
-  <field name="exchangeRate"
-    expr="eval: (currency?.id &amp;&amp; __parent__?.currency?.id &amp;&amp; currency.id != __parent__.currency.id) ? (__repo__(com.axelor.apps.base.db.CurrencyConversionLine).all().filter(&quot;self.startCurrency.id = ?1 AND self.endCurrency.id = ?2 AND self.fromDate &lt;= ?3 AND (self.toDate IS NULL OR self.toDate &gt;= ?3)&quot;, currency.id, __parent__.currency.id, (expenseDate ?: __date__)).order(&quot;-fromDate&quot;).fetchOne()?.exchangeRate ?: 1) : 1"/>
-
-  <field name="totalAmount" expr="eval: 0"/>
-  <field name="untaxedAmount" expr="eval: 0"/>
-  <field name="totalTax" expr="eval: 0"/>
-  <field name="montantDevise" expr="eval: 0"/>
-</action-record>
-
-<action-record name="n2f-action-expense-line-montantDevise-on-change"
-    model="com.axelor.apps.hr.db.ExpenseLine">
-
-  <field name="totalAmount"
-    expr="eval: ((montantDevise ?: 0) * (exchangeRate ?: 1)).setScale(2, java.math.RoundingMode.HALF_UP)"/>
-
-  <field name="untaxedAmount"
-    expr="eval: (((montantDevise ?: 0) * (exchangeRate ?: 1)) / (1 + (taxRate ?: 0) / 100)).setScale(2, java.math.RoundingMode.HALF_UP)"/>
-
-  <field name="totalTax"
-    expr="eval: (((montantDevise ?: 0) * (exchangeRate ?: 1)) - (((montantDevise ?: 0) * (exchangeRate ?: 1)) / (1 + (taxRate ?: 0) / 100))).setScale(2, java.math.RoundingMode.HALF_UP)"/>
-</action-record>
+ 
+ 
  
 </object-views>
 

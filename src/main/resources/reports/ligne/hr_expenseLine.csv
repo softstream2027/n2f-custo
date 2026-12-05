@@ -1,57 +1,57 @@
-"expense_importId";"generalExpense_importId";"kilometricExpense.id";"expenseProduct.name";"expenseDate";"untaxedAmount";"totalTax";"totalAmount";"kilometricAllowParam.code";"kilometricTypeSelect";"distance";"fromCity";"toCity";"currency.code";"montantDevise";"exchangeRate";"taxRate";"comments";"companyUntaxedAmount";"companyTotalTax";"companyTotalAmount"
-"1";"1";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-01";"21.28";"1.72";"23.00";"";"";"";"";"";"CHF";"23.00";"1";"8.1";"";"21.28";"1.72";"23.00"
-"1";"2";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-02";"70.00";"0.00";"70.00";"";"";"";"";"";"CHF";"70.00";"1";"0";"Repas Loge Liberté - Facture II-2026-091";"70.00";"0.00";"70.00"
-"1";"3";"";"Carburant";"2026-09-01";"127.09";"0";"127.09";"";"";"";"";"";"EUR";"135.01";"0.941338";"0";"Station U - 61.96 L x 2.18 EUR";"127.09";"0";"127.09"
-"1";"4";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-03";"12.95";"1.05";"14.00";"";"";"";"";"";"CHF";"14.00";"1";"8.1";"";"12.95";"1.05";"14.00"
-"1";"5";"";"Parking";"2026-09-04";"6.61";"0.00";"6.61";"";"";"";"";"";"CHF";"6.61";"1";"0";"Parking Chailly";"6.61";"0.00";"6.61"
-"1";"6";"";"Carburant";"2026-09-05";"132.96";"0";"132.96";"";"";"";"";"";"EUR";"142.02";"0.936206";"0";"Carrefour Market - 64.29 L x 2.21 EUR";"132.96";"0";"132.96"
-"1";"7";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-07";"62.53";"5.07";"67.60";"";"";"";"";"";"CHF";"67.60";"1";"8.1";"";"62.53";"5.07";"67.60"
-"1";"8";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-08";"56.43";"4.57";"61.00";"";"";"";"";"";"CHF";"61.00";"1";"8.1";"";"56.43";"4.57";"61.00"
-"1";"9";"";"Charges Administratives";"2026-09-07";"32.33";"2.62";"34.95";"";"";"";"";"";"CHF";"34.95";"1";"8.1";"Protection écran S26";"32.33";"2.62";"34.95"
-"1";"10";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-10";"55.97";"4.53";"60.50";"";"";"";"";"";"CHF";"60.50";"1";"8.1";"Le P'tit Bar Sàrl";"55.97";"4.53";"60.50"
-"1";"11";"";"Charges Administratives";"2026-09-11";"100.00";"0.00";"100.00";"";"";"";"";"";"CHF";"100.00";"1";"0";"Carte de légitimation Stanislas";"100.00";"0.00";"100.00"
-"1";"12";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-11";"21.28";"1.72";"23.00";"";"";"";"";"";"CHF";"23.00";"1";"8.1";"Restaurant OaZis Sàrl";"21.28";"1.72";"23.00"
-"1";"13";"";"Achat marchandise de Sécurité";"2026-09-11";"18.46";"1.49";"19.95";"";"";"";"";"";"CHF";"19.95";"1";"8.1";"Outils visserie";"18.46";"1.49";"19.95"
-"1";"14";"";"Carburant";"2026-09-11";"148.01";"11.99";"160.00";"";"";"";"";"";"CHF";"160.00";"1";"8.1";"SGMV Sàrl";"148.01";"11.99";"160.00"
-"1";"15";"";"Carburant";"2026-09-12";"144.93";"0";"144.93";"";"";"";"";"";"EUR";"153.00";"0.947255";"0";"E.Leclerc - 66.84 L x 2.29 EUR";"144.93";"0";"144.93"
-"1";"16";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-15";"21.28";"1.72";"23.00";"";"";"";"";"";"CHF";"23.00";"1";"8.1";"Restaurant OaZis Sàrl";"21.28";"1.72";"23.00"
-"1";"17";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-15";"26.73";"2.17";"28.90";"";"";"";"";"";"CHF";"28.90";"1";"8.1";"Montreux Gare D. Nuredini & Co SNC";"26.73";"2.17";"28.90"
-"1";"18";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-16";"89.27";"7.23";"96.50";"";"";"";"";"";"CHF";"96.50";"1";"8.1";"Hôtel et Restaurant La Croix d'Or Sàrl";"89.27";"7.23";"96.50"
-"1";"19";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-16";"90.66";"7.34";"98.00";"";"";"";"";"";"CHF";"98.00";"1";"8.1";"";"90.66";"7.34";"98.00"
-"1";"20";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-16";"6.85";"0.55";"7.40";"";"";"";"";"";"CHF";"7.40";"1";"8.1";"Ackermann Artisan Boulanger Sàrl";"6.85";"0.55";"7.40"
-"1";"21";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-18";"43.48";"3.52";"47.00";"";"";"";"";"";"CHF";"47.00";"1";"8.1";"";"43.48";"3.52";"47.00"
-"1";"22";"";"Carburant";"2026-09-19";"147.47";"0";"147.47";"";"";"";"";"";"EUR";"156.10";"0.944715";"0";"Station U - 64.53 L x 2.42 EUR";"147.47";"0";"147.47"
-"1";"23";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-22";"37.00";"3.00";"40.00";"";"";"";"";"";"CHF";"40.00";"1";"8.1";"";"37.00";"3.00";"40.00"
-"1";"24";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-24";"31.36";"2.54";"33.90";"";"";"";"";"";"CHF";"33.90";"1";"8.1";"Restaurant OaZis Sàrl";"31.36";"2.54";"33.90"
-"1";"25";"";"Achat marchandise de Sécurité";"2026-09-24";"1645.37";"133.28";"1778.65";"";"";"";"";"";"CHF";"1778.65";"1";"8.1";"BM Technic SA Facture 202602848";"1645.37";"133.28";"1778.65"
-"1";"26";"";"Carburant";"2026-09-24";"138.77";"11.24";"150.01";"";"";"";"";"";"CHF";"150.01";"1";"8.1";"Station Shell";"138.77";"11.24";"150.01"
-"1";"27";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-28";"46.25";"3.75";"50.00";"";"";"";"";"";"CHF";"50.00";"1";"8.1";"BT Gestion SA";"46.25";"3.75";"50.00"
-"1";"28";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-28";"156.80";"12.70";"169.50";"";"";"";"";"";"CHF";"169.50";"1";"8.1";"BT Gestion SA";"156.80";"12.70";"169.50"
-"1";"29";"";"Carburant";"2026-09-29";"4.63";"0.38";"5.01";"";"";"";"";"";"CHF";"5.01";"1";"8.1";"Groupe Leuba SA - 2.32 L x 2.16 CHF";"4.63";"0.38";"5.01"
-"1";"30";"";"Interventions sur alarme";"2026-09-29";"280.02";"22.68";"302.70";"";"";"";"";"";"CHF";"302.70";"1";"8.1";"Facture FA-26004275";"280.02";"22.68";"302.70"
-"1";"31";"";"Interventions sur alarme";"2026-09-29";"119.98";"9.72";"129.70";"";"";"";"";"";"CHF";"129.70";"1";"8.1";"FA 26004279";"119.98";"9.72";"129.70"
-"1";"32";"";"Télésurveillance";"2026-09-29";"2906.01";"235.39";"3141.40";"";"";"";"";"";"CHF";"3141.40";"1";"8.1";"Facture 8770";"2906.01";"235.39";"3141.40"
-"1";"33";"";"Carte SIM MATOOMA";"2026-09-29";"246.34";"0";"246.34";"";"";"";"";"";"EUR";"260.35";"0.946188";"0";"Matooma - F260635984";"246.34";"0";"246.34"
-"1";"34";"";"Divers";"2026-09-29";"327.01";"26.49";"353.50";"";"";"";"";"";"CHF";"353.50";"1";"8.1";"108436283 Capsules Nespresso";"327.01";"26.49";"353.50"
-"1";"35";"";"Interventions sur alarme";"2026-09-29";"96.99";"7.86";"104.85";"";"";"";"";"";"CHF";"104.85";"1";"8.1";"Facture 12231967 / 220119";"96.99";"7.86";"104.85"
-"1";"36";"";"Frais automobile";"2026-09-29";"1014.15";"82.15";"1096.30";"";"";"";"";"";"CHF";"1096.30";"1";"8.1";"Garage entretien - Pneux GLC 183550.00";"1014.15";"82.15";"1096.30"
-"1";"37";"";"Charges sociales";"2026-09-29";"3492.30";"0.00";"3492.30";"";"";"";"";"";"CHF";"3492.30";"1";"0";"facture-202643000 - AVS 3ème période";"3492.30";"0.00";"3492.30"
-"1";"38";"";"Charges sociales";"2026-09-29";"29.69";"2.41";"32.10";"";"";"";"";"";"CHF";"32.10";"1";"8.1";"Régularisation LPP 3156382";"29.69";"2.41";"32.10"
-"1";"39";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-30";"94.16";"0";"94.16";"";"";"";"";"";"EUR";"99.40";"0.947284";"0";"Le Bois Joli & Co";"94.16";"0";"94.16"
-"1";"40";"";"Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement";"2026-09-29";"121.18";"9.82";"131.00";"";"";"";"";"";"CHF";"131.00";"1";"8.1";"";"121.18";"9.82";"131.00"
-"1";"41";"";"Charges Administratives";"2026-09-12";"100.66";"0";"100.66";"";"";"";"";"";"EUR";"106.31";"0.946854";"0";"Abo Ajax Stockage Maison Ruppes - 6aa5737c69d8a2a4ed6ee529::mtyk3fpd";"100.66";"0";"100.66"
-"1";"42";"";"Péage";"2026-09-15";"218.20";"0.00";"218.20";"";"";"";"";"";"CHF";"218.20";"1";"0";"APRR (Area) 32603126189";"218.20";"0.00";"218.20"
-"1";"43";"";"Parking";"2026-09-04";"1.39";"0.00";"1.39";"";"";"";"";"";"CHF";"1.39";"1";"0";"Easypark";"1.39";"0.00";"1.39"
-"1";"44";"";"Fiduciaire";"2026-09-04";"397.78";"32.22";"430.00";"";"";"";"";"";"CHF";"430.00";"1";"8.1";"Honoraires Fiduciaire";"397.78";"32.22";"430.00"
-"1";"45";"";"Achat marchandise de Sécurité";"2026-09-07";"630.80";"51.10";"681.90";"";"";"";"";"";"CHF";"681.90";"1";"8.1";"Digitec Galaxus AG - Nouveau Natel Pro De Clercq";"630.80";"51.10";"681.90"
-"1";"46";"";"Parking";"2026-09-07";"6.61";"0.00";"6.61";"";"";"";"";"";"CHF";"6.61";"1";"0";"Paybyphone - Mercedes-Benz GLC VD 233734";"6.61";"0.00";"6.61"
-"1";"47";"";"Parking";"2026-09-14";"0.85";"0.00";"0.85";"";"";"";"";"";"CHF";"0.85";"1";"0";"Paybyphone";"0.85";"0.00";"0.85"
-"1";"48";"";"Achat marchandise de Sécurité";"2026-09-22";"104.35";"8.45";"112.80";"";"";"";"";"";"CHF";"112.80";"1";"8.1";"Tablette client ZOLLER";"104.35";"8.45";"112.80"
-"1";"49";"";"Leasing Véhicules";"2026-09-25";"995.70";"80.65";"1076.35";"";"";"";"";"";"CHF";"1076.35";"1";"8.1";"Leasing GLC";"995.70";"80.65";"1076.35"
-"1";"50";"";"Leasing Véhicules";"2026-09-25";"1110.78";"89.97";"1200.75";"";"";"";"";"";"CHF";"1200.75";"1";"8.1";"Leasing Marco Polo";"1110.78";"89.97";"1200.75"
-"1";"51";"";"Loyer Agence";"2026-09-25";"1295.10";"104.90";"1400.00";"";"";"";"";"";"CHF";"1400.00";"1";"8.1";"Loyer Agence";"1295.10";"104.90";"1400.00"
-"1";"52";"";"Leasing Véhicules";"2026-09-25";"1375.39";"111.41";"1486.80";"";"";"";"";"";"CHF";"1486.80";"1";"8.1";"Leasing X4";"1375.39";"111.41";"1486.80"
-"1";"53";"";"Abonnement Téléphone - Internet - Natel";"2026-09-28";"39.96";"3.24";"43.20";"";"";"";"";"";"CHF";"43.20";"1";"8.1";"Ligne fixe Salt";"39.96";"3.24";"43.20"
-"1";"54";"";"Abonnement Téléphone - Internet - Natel";"2026-09-28";"41.21";"3.34";"44.55";"";"";"";"";"";"CHF";"44.55";"1";"8.1";"Abonnement mobile Salt";"41.21";"3.34";"44.55"
-"1";"55";"";"Abonnement Téléphone - Internet - Natel";"2026-09-28";"49.12";"3.98";"53.10";"";"";"";"";"";"CHF";"53.10";"1";"8.1";"Abonnement mobile Salt";"49.12";"3.98";"53.10"
-"1";"56";"";"Salaire";"2026-09-29";"6119.65";"0.00";"6119.65";"";"";"";"";"";"CHF";"6119.65";"1";"0";"Salaire De Clercq David - Septembre 2026";"6119.65";"0.00";"6119.65"
+expense_importId;generalExpense_importId;kilometricExpense.id;expenseProduct.name;expenseDate;untaxedAmount;totalTax;totalAmount;kilometricAllowParam.code;kilometricTypeSelect;distance;fromCity;toCity;currency.code;exchangeRate;taxRate;comments;companyUntaxedAmount;companyTotalTax;companyTotalAmount
+1;1;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-01;21.28;1.72;23.00;;;;;;CHF;1;8.1;;21.28;1.72;23.00
+1;2;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-02;70.00;0.00;70.00;;;;;;CHF;1;0;Repas Loge Liberté - Facture II-2026-091;70.00;0.00;70.00
+1;3;;Carburant;2026-09-01;135.01;0;135.01;;;;;;EUR;0.941338;0;Station U - 61.96 L x 2.18 EUR;127.09;0;127.09
+1;4;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-03;12.95;1.05;14.00;;;;;;CHF;1;8.1;;12.95;1.05;14.00
+1;5;;Parking;2026-09-04;6.61;0.00;6.61;;;;;;CHF;1;0;Parking Chailly;6.61;0.00;6.61
+1;6;;Carburant;2026-09-05;142.02;0;142.02;;;;;;EUR;0.936206;0;Carrefour Market - 64.29 L x 2.21 EUR;132.96;0;132.96
+1;7;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-07;62.53;5.07;67.60;;;;;;CHF;1;8.1;;62.53;5.07;67.60
+1;8;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-08;56.43;4.57;61.00;;;;;;CHF;1;8.1;;56.43;4.57;61.00
+1;9;;Charges Administratives;2026-09-07;32.33;2.62;34.95;;;;;;CHF;1;8.1;Protection écran S26;32.33;2.62;34.95
+1;10;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-10;55.97;4.53;60.50;;;;;;CHF;1;8.1;Le P'tit Bar Sàrl;55.97;4.53;60.50
+1;11;;Charges Administratives;2026-09-11;100.00;0.00;100.00;;;;;;CHF;1;0;Carte de légitimation Stanislas;100.00;0.00;100.00
+1;12;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-11;21.28;1.72;23.00;;;;;;CHF;1;8.1;Restaurant OaZis Sàrl;21.28;1.72;23.00
+1;13;;Achat marchandise de Sécurité;2026-09-11;18.46;1.49;19.95;;;;;;CHF;1;8.1;Outils visserie;18.46;1.49;19.95
+1;14;;Carburant;2026-09-11;148.01;11.99;160.00;;;;;;CHF;1;8.1;SGMV Sàrl;148.01;11.99;160.00
+1;15;;Carburant;2026-09-12;153.00;0;153.00;;;;;;EUR;0.947255;0;E.Leclerc - 66.84 L x 2.29 EUR;144.93;0;144.93
+1;16;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-15;21.28;1.72;23.00;;;;;;CHF;1;8.1;Restaurant OaZis Sàrl;21.28;1.72;23.00
+1;17;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-15;26.73;2.17;28.90;;;;;;CHF;1;8.1;Montreux Gare D. Nuredini & Co SNC;26.73;2.17;28.90
+1;18;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-16;89.27;7.23;96.50;;;;;;CHF;1;8.1;Hôtel et Restaurant La Croix d'Or Sàrl;89.27;7.23;96.50
+1;19;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-16;90.66;7.34;98.00;;;;;;CHF;1;8.1;;90.66;7.34;98.00
+1;20;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-16;6.85;0.55;7.40;;;;;;CHF;1;8.1;Ackermann Artisan Boulanger Sàrl;6.85;0.55;7.40
+1;21;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-18;43.48;3.52;47.00;;;;;;CHF;1;8.1;;43.48;3.52;47.00
+1;22;;Carburant;2026-09-19;156.10;0;156.10;;;;;;EUR;0.944715;0;Station U - 64.53 L x 2.42 EUR;147.47;0;147.47
+1;23;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-22;37.00;3.00;40.00;;;;;;CHF;1;8.1;;37.00;3.00;40.00
+1;24;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-24;31.36;2.54;33.90;;;;;;CHF;1;8.1;Restaurant OaZis Sàrl;31.36;2.54;33.90
+1;25;;Achat marchandise de Sécurité;2026-09-24;1645.37;133.28;1778.65;;;;;;CHF;1;8.1;BM Technic SA Facture 202602848;1645.37;133.28;1778.65
+1;26;;Carburant;2026-09-24;138.77;11.24;150.01;;;;;;CHF;1;8.1;Station Shell;138.77;11.24;150.01
+1;27;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-28;46.25;3.75;50.00;;;;;;CHF;1;8.1;BT Gestion SA;46.25;3.75;50.00
+1;28;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-28;156.80;12.70;169.50;;;;;;CHF;1;8.1;BT Gestion SA;156.80;12.70;169.50
+1;29;;Carburant;2026-09-29;4.63;0.38;5.01;;;;;;CHF;1;8.1;Groupe Leuba SA - 2.32 L x 2.16 CHF;4.63;0.38;5.01
+1;30;;Interventions sur alarme;2026-09-29;280.02;22.68;302.70;;;;;;CHF;1;8.1;Facture FA-26004275;280.02;22.68;302.70
+1;31;;Interventions sur alarme;2026-09-29;119.98;9.72;129.70;;;;;;CHF;1;8.1;FA 26004279;119.98;9.72;129.70
+1;32;;Télésurveillance;2026-09-29;2906.01;235.39;3141.40;;;;;;CHF;1;8.1;Facture 8770;2906.01;235.39;3141.40
+1;33;;Carte SIM MATOOMA;2026-09-29;260.35;0;260.35;;;;;;EUR;0.946188;0;Matooma - F260635984;246.34;0;246.34
+1;34;;Divers;2026-09-29;327.01;26.49;353.50;;;;;;CHF;1;8.1;108436283 Capsules Nespresso;327.01;26.49;353.50
+1;35;;Interventions sur alarme;2026-09-29;96.99;7.86;104.85;;;;;;CHF;1;8.1;Facture 12231967 / 220119;96.99;7.86;104.85
+1;36;;Frais automobile;2026-09-29;1014.15;82.15;1096.30;;;;;;CHF;1;8.1;Garage entretien - Pneux GLC 183550.00;1014.15;82.15;1096.30
+1;37;;Charges sociales;2026-09-29;3492.30;0.00;3492.30;;;;;;CHF;1;0;facture-202643000 - AVS 3ème période;3492.30;0.00;3492.30
+1;38;;Charges sociales;2026-09-29;29.69;2.41;32.10;;;;;;CHF;1;8.1;Régularisation LPP 3156382;29.69;2.41;32.10
+1;39;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-30;99.40;0;99.40;;;;;;EUR;0.947284;0;Le Bois Joli & Co;94.16;0;94.16
+1;40;;Frais de représentation - Direction - Repas/Restaurant/Parkomètre/Vêtement;2026-09-29;121.18;9.82;131.00;;;;;;CHF;1;8.1;;121.18;9.82;131.00
+1;41;;Charges Administratives;2026-09-12;106.31;0;106.31;;;;;;EUR;0.946854;0;Abo Ajax Stockage Maison Ruppes - 6aa5737c69d8a2a4ed6ee529::mtyk3fpd;100.66;0;100.66
+1;42;;Péage;2026-09-15;218.20;0.00;218.20;;;;;;CHF;1;0;APRR (Area) 32603126189;218.20;0.00;218.20
+1;43;;Parking;2026-09-04;1.39;0.00;1.39;;;;;;CHF;1;0;Easypark;1.39;0.00;1.39
+1;44;;Fiduciaire;2026-09-04;397.78;32.22;430.00;;;;;;CHF;1;8.1;Honoraires Fiduciaire;397.78;32.22;430.00
+1;45;;Achat marchandise de Sécurité;2026-09-07;630.80;51.10;681.90;;;;;;CHF;1;8.1;Digitec Galaxus AG - Nouveau Natel Pro De Clercq;630.80;51.10;681.90
+1;46;;Parking;2026-09-07;6.61;0.00;6.61;;;;;;CHF;1;0;Paybyphone - Mercedes-Benz GLC VD 233734;6.61;0.00;6.61
+1;47;;Parking;2026-09-14;0.85;0.00;0.85;;;;;;CHF;1;0;Paybyphone;0.85;0.00;0.85
+1;48;;Achat marchandise de Sécurité;2026-09-22;104.35;8.45;112.80;;;;;;CHF;1;8.1;Tablette client ZOLLER;104.35;8.45;112.80
+1;49;;Leasing Véhicules;2026-09-25;995.70;80.65;1076.35;;;;;;CHF;1;8.1;Leasing GLC;995.70;80.65;1076.35
+1;50;;Leasing Véhicules;2026-09-25;1110.78;89.97;1200.75;;;;;;CHF;1;8.1;Leasing Marco Polo;1110.78;89.97;1200.75
+1;51;;Loyer Agence;2026-09-25;1295.10;104.90;1400.00;;;;;;CHF;1;8.1;Loyer Agence;1295.10;104.90;1400.00
+1;52;;Leasing Véhicules;2026-09-25;1375.39;111.41;1486.80;;;;;;CHF;1;8.1;Leasing X4;1375.39;111.41;1486.80
+1;53;;Abonnement Téléphone - Internet - Natel;2026-09-28;39.96;3.24;43.20;;;;;;CHF;1;8.1;Ligne fixe Salt;39.96;3.24;43.20
+1;54;;Abonnement Téléphone - Internet - Natel;2026-09-28;41.21;3.34;44.55;;;;;;CHF;1;8.1;Abonnement mobile Salt;41.21;3.34;44.55
+1;55;;Abonnement Téléphone - Internet - Natel;2026-09-28;49.12;3.98;53.10;;;;;;CHF;1;8.1;Abonnement mobile Salt;49.12;3.98;53.10
+1;56;;Salaire;2026-09-29;6119.65;0.00;6119.65;;;;;;CHF;1;0;Salaire De Clercq David - Septembre 2026;6119.65;0.00;6119.65

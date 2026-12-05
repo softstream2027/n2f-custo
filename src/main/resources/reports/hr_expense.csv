@@ -1,2 +1,2 @@
 importId;period.code;statusSelect;employee.id;exTaxTotal;taxTotal;inTaxTotal;company.id;currency.code;typeSelect;moveDate
-1;09/AF2026_SP001;1;22;24712.13;1109.96;25822.09;2;CHF;1;"2026-09-01"
+1;09/AF2026_ABC123;1;22;24712.13;1109.96;25822.09;2;CHF;1;"2026-09-01"

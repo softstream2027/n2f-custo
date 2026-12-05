@@ -11,6 +11,8 @@ import com.axelor.apps.hr.service.expense.ExpenseToolServiceImpl;
 import com.softstream.apps.hr.service.expense.NdfExpenseToolServiceImpl;
 import com.axelor.apps.hr.service.expense.ExpenseCreateServiceImpl;
 import com.softstream.apps.hr.service.expense.NdfExpenseCreateServiceImpl;
+import com.axelor.apps.hr.service.expense.expenseline.ExpenseLineComputeServiceImpl;
+import com.softstream.apps.hr.service.expense.expenseline.NdfExpenseLineComputeServiceImpl;
 
 public class NdfBaseModule extends AxelorModule {
   @Override
@@ -21,6 +23,7 @@ public class NdfBaseModule extends AxelorModule {
     bind(KilometricLogServiceImpl.class).to(NdfKilometricLogServiceImpl.class);
     bind(ExpenseToolServiceImpl.class).to(NdfExpenseToolServiceImpl.class);
     bind(ExpenseCreateServiceImpl.class).to(NdfExpenseCreateServiceImpl.class);
+    bind(ExpenseLineComputeServiceImpl.class).to(NdfExpenseLineComputeServiceImpl.class);
 
   }
 }
