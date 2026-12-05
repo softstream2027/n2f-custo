@@ -58,8 +58,7 @@ public class NdfExpenseLineComputeServiceImpl extends ExpenseLineComputeServiceI
         expenseLine.setExchangeRate(exchangeRate);
       }
 
-      System.out.println("exchangeRate: " + exchangeRate);
-
+ 
 
       companyTotalAmount = totalAmount.multiply(exchangeRate).setScale(SCALE, RoundingMode.HALF_UP);
       companyTotalTax =
@@ -73,8 +72,7 @@ public class NdfExpenseLineComputeServiceImpl extends ExpenseLineComputeServiceI
     expenseLine.setCompanyTotalTax(companyTotalTax);
     expenseLine.setCompanyTotalAmount(companyTotalAmount);
 
-          System.out.println("totalTax: " + totalTax);
-
+ 
   }
 
   /** TVA contenue dans un montant TTC : TTC x taux / (100 + taux). */

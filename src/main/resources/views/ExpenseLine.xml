@@ -84,6 +84,11 @@
 
  
  
- 
+  <action-method name="action-expense-line-method-compute-untaxed-and-company-amounts" id="n2f-action-expense-line-method-compute-untaxed-and-company-amounts">
+    <call class="com.softstream.apps.hr.web.expense.NdfExpenseLineController"
+      method="computeUntaxedAndCompanyAmounts"/>
+  </action-method>
+
+
 </object-views>
 
