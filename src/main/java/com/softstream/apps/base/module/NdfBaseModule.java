@@ -15,6 +15,8 @@ import com.axelor.apps.hr.service.expense.expenseline.ExpenseLineComputeServiceI
 import com.softstream.apps.hr.service.expense.expenseline.NdfExpenseLineComputeServiceImpl;
 import com.axelor.apps.hr.web.expense.ExpenseLineController;
 import com.softstream.apps.hr.web.expense.NdfExpenseLineController;
+import com.softstream.apps.hr.service.expense.NdfExpenseComputationServiceImpl;
+import com.axelor.apps.hr.service.expense.ExpenseComputationServiceImpl;
 
 public class NdfBaseModule extends AxelorModule {
   @Override
@@ -27,6 +29,7 @@ public class NdfBaseModule extends AxelorModule {
     bind(ExpenseCreateServiceImpl.class).to(NdfExpenseCreateServiceImpl.class);
     bind(ExpenseLineComputeServiceImpl.class).to(NdfExpenseLineComputeServiceImpl.class);
     bind(ExpenseLineController.class).to(NdfExpenseLineController.class);
+    bind(ExpenseComputationService.class).to(NdfExpenseComputationServiceImpl.class);
 
   }
 }
