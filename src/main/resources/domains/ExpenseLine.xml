@@ -11,6 +11,7 @@
     <decimal name="taxRate" title="Rate" scale="10" precision="20" initParam="true"/>
     <decimal name="exchangeRate" title="Rate" scale="10" precision="20" initParam="true" default="1" />
 
+    <many-to-one name="paymentMode" ref="com.axelor.apps.base.db.PaymentMode" title="Payment Mode"/>
 
   </entity>
 

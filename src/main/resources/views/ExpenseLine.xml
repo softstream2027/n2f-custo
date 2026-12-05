@@ -27,6 +27,7 @@
         <field name="montantDevise" onChange="n2f-action-expense-line-montantDevise-on-change"/>
         <field name="exchangeRate"/>
          <field name="taxRate"/>
+          <field name="paymentMode"/>
       </insert>
     </extend>
 
@@ -47,7 +48,7 @@
          <field name="montantDevise" onChange="n2f-action-expense-line-montantDevise-on-change"/>
          <field name="exchangeRate"/>
          <field name="taxRate"/>
-        
+        <field name="paymentMode"/>
       </insert>
     </extend>
 

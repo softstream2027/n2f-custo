@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csv-inputs xmlns="http://axelor.com/xml/ns/data-import"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/data-import https://axelor.com/xml/ns/data-import/data-import_8.2.xsd">
+
+  <input file="hr_expense.csv" separator=";" type="com.axelor.apps.hr.db.Expense"
+    search="self.importId = :importId">
+    <bind column="company_importId" to="company" search="self.importId = :company_importId"
+      check="com.axelor.utils.helpers.ImportHelper.isRecordPresent('com.axelor.apps.base.db.Company', 'importId', company_importId)"
+      check-message="Company doesn't exist"/>
+    <bind column="employee_importId" to="employee" search="self.importId = :employee_importId"
+      check="com.axelor.utils.helpers.ImportHelper.isRecordPresent('com.axelor.apps.hr.db.Employee', 'importId', employee_importId)"
+      check-message="Employee doesn't exist"/>
+    <bind column="typeSelect" to="typeSelect"
+      check="com.axelor.utils.helpers.ImportHelper.checkSelection('com.axelor.apps.hr.db.Expense', 'typeSelect', typeSelect)"
+      check-message="Invalid typeSelect"/>
+    <bind column="statusSelect" to="statusSelect"
+      check="com.axelor.utils.helpers.ImportHelper.checkSelection('com.axelor.apps.hr.db.Expense', 'statusSelect', statusSelect)"
+      check-message="Invalid statusSelect"/>
+    <bind column="companyCbSelect" to="companyCbSelect"
+      check="com.axelor.utils.helpers.ImportHelper.checkSelection('com.axelor.apps.hr.db.Expense', 'companyCbSelect', companyCbSelect)"
+      check-message="Invalid companyCbSelect"/>
+    <bind column="paymentStatusSelect" to="paymentStatusSelect"
+      check="com.axelor.utils.helpers.ImportHelper.checkSelection('com.axelor.apps.hr.db.Expense', 'paymentStatusSelect', paymentStatusSelect)"
+      check-message="Invalid paymentStatusSelect"/>
+    <bind column="expenseSeq" to="expenseSeq"
+      check="com.axelor.utils.helpers.ImportHelper.checkUniqueConstraint('com.axelor.apps.hr.db.Expense', 'importId', importId, 'expenseSeq, company.importId', expenseSeq, company_importId)"
+      check-message="Expense N° and company must be unique"/>
+  </input>
+ 
+</csv-inputs>
+
