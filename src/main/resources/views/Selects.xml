@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+    https://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
+
+  <selection name="meta.schedule.job.select" id="n2f.meta.schedule.job.select">
+    <option value="com.softstream.n2f.job.UserExpiryReminderJob">Rappel d'expiration des accès utilisateurs</option>
+  </selection>
+
+</object-views>
