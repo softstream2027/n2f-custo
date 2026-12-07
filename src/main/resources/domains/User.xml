@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="auth" package="com.axelor.auth.db"/>
+ 
+  <!-- Extension de l'entité User du noyau : mémorise l'expiresOn pour lequel le rappel a déjà été envoyé.
+       Si l'accès est prolongé (expiresOn change), le rappel est automatiquement réarmé.
+       
+       Dans application.properties : quartz.enable = true. Le scheduler est désactivé par défaut.
+       Dans Administration → Jobs → Planifications, crée une planification avec ces valeurs :
+Classe : com.softstream.n2f.job.UserExpiryReminderJob
+Cron : 0 0 8 * * ? (tous les jours à 08:00)
+Toutes les 5 minutes	0 0/5 * * * ?
+Active : coché
+        -->
+
+
+  <entity name="User">
+    <datetime name="expiryReminderSentFor" title="Rappel d'expiration envoyé pour" readonly="true"/>
+  </entity>
+ 
+</domain-models>
