@@ -24,13 +24,13 @@ import org.slf4j.LoggerFactory;
  * Un seul rappel par date d'expiration : User.expiryReminderSentFor mémorise la date déjà notifiée. Un jour de panne
  * ne fait perdre aucun rappel, et une prolongation de l'accès réarme le rappel.
  *
- * Paramètres du job (facultatifs) : days = 6, template = nom du modèle (défaut « Rappel expiration accès »).
+ * Paramètres du job (facultatifs) : days = 6, template = nom du modèle (défaut « Rappel expiration acces »).
  */
 public class UserExpiryReminderJob implements Job {
 
   private static final Logger LOG = LoggerFactory.getLogger(UserExpiryReminderJob.class);
   private static final int DEFAULT_DAYS_BEFORE = 6;
-  private static final String DEFAULT_TEMPLATE = "Rappel expiration accès";
+  private static final String DEFAULT_TEMPLATE = "Rappel expiration acces";
 
   @Override
   public void execute(JobExecutionContext context) throws JobExecutionException {

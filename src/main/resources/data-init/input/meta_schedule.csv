@@ -1,0 +1,2 @@
+"importId";"active";"name";"job";"cron";"batchServiceSelect";"batchCode"
+100;"true";"UserExpiryReminderJob on every day at 8h ";"com.softstream.n2f.job.UserExpiryReminderJob";"0 0 8 * * ?";;
