@@ -21,48 +21,76 @@
 <extend target="//field[@name='analyticDistributionTemplate']">  <attribute name="hidden"  value="true"/>   </extend>
 <extend target="//field[@name='statusSelect']">  <attribute name="hidden"  value="true"/>   </extend>
 
+ <extend target="//field[@name='totalTax']">
+    <attribute name="readonlyIf" value="true"/>
+  </extend>
+  
     <extend target="//field[@name='expenseDate']">
       <insert position="after">
         <field name="currency"   />
+        <field name="exchangeRate" title="Taux Conversion"/>
         
-        <field name="exchangeRate"/>
-         <field name="taxRate"/>
+      </insert>
+    </extend>
+
+
+    <extend target="//field[@name='totalAmount']">
+      <insert position="after">
+        <field name="taxRate" title="Taux TVA" />
           <field name="paymentMode"/>
-
-              <field name="companyUntaxedAmount"  />
-    <field name="companyTotalTax"  />
-    <field name="companyTotalAmount"  />
-
-
       </insert>
     </extend>
 
   </grid>
 
-    <form name="expense-line-form" title="Expense line" model="com.axelor.apps.hr.db.ExpenseLine"
-     id="n2f-expense-line-form" extension="true" >
+   <form id="n2f-expense-line-form" name="expense-line-form" title="Expense line" model="com.axelor.apps.hr.db.ExpenseLine" extension="true">
+  <extend target="//field[@name='project']">
+    <attribute name="hidden" value="true"/>
+  </extend>
+  <extend target="//field[@name='projectTask']">
+    <attribute name="hidden" value="true"/>
+  </extend>
+  <extend target="//field[@name='site']">
+    <attribute name="hidden" value="true"/>
+  </extend>
+  <extend target="//field[@name='analyticDistributionTemplate']">
+    <attribute name="hidden" value="true"/>
+  </extend>
+  <extend target="//field[@name='statusSelect']">
+    <attribute name="hidden" value="true"/>
+  </extend>
 
-<extend target="//field[@name='project']">  <attribute name="hidden"  value="true"/>   </extend>
-<extend target="//field[@name='projectTask']">  <attribute name="hidden"  value="true"/>   </extend>
-<extend target="//field[@name='site']">  <attribute name="hidden"  value="true"/>   </extend>
-<extend target="//field[@name='analyticDistributionTemplate']">  <attribute name="hidden"  value="true"/>   </extend>
-<extend target="//field[@name='statusSelect']">  <attribute name="hidden"  value="true"/>   </extend>
-
-    <extend target="//field[@name='expenseDate']">
+  <extend target="//field[@name='expenseDate']">
       <insert position="after">
-        <field name="currency"  />
-          <field name="exchangeRate"/>
-         <field name="taxRate"/>
-        <field name="paymentMode"/>
+           <field name="currency"/>
+      <field name="exchangeRate" title="Taux Conversion" />
+         </insert>
+  </extend>
 
-        <field name="companyUntaxedAmount"  />
-    <field name="companyTotalTax"  />
-    <field name="companyTotalAmount"  />
+  <extend target="//field[@name='totalAmount']">
+    <insert position="after">
+            <field name="taxRate" title="Taux TVA" />
+     </insert>
+  </extend>
 
-      </insert>
-    </extend>
+  
 
-     </form>
+   <extend target="//field[@name='totalTax']">
+    <attribute name="readonlyIf" value="true"/>
+  </extend>
+   
+ <extend target="//field[@name='untaxedAmount']">
+    <insert position="after">
+     <field name="paymentMode"/>
+      <field name="companyUntaxedAmount" readonly="true" />
+      <field name="companyTotalTax" readonly="true"  />
+      <field name="companyTotalAmount" readonly="true"  />
+    </insert>
+  </extend>
+
+</form>
+
+
 
   <form name="expense-line-kilometric-form" title="Kilometric Allowance"
     model="com.axelor.apps.hr.db.ExpenseLine"
