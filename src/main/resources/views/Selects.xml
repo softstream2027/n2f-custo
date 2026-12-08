@@ -8,4 +8,9 @@
     <option value="com.softstream.n2f.job.UserExpiryReminderJob">Rappel d'expiration des accès utilisateurs</option>
   </selection>
 
+  <selection name="select.language" id="select.language.extra">
+  <option value="de">Deutsch</option>
+  <option value="it">Italiano</option>
+</selection>
+
 </object-views>
