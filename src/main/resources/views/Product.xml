@@ -50,7 +50,9 @@
         </panel>
     
          <field name="activeCompany" readonly="true"  />
-         
+                  
+         <field name="expense"   />
+
       </panel>
     </panel>
   </form>
