@@ -4,7 +4,11 @@ import com.axelor.apps.base.db.Currency;
 import com.axelor.apps.base.db.Product;
 import com.axelor.apps.base.db.repo.CurrencyRepository;
 import com.axelor.apps.base.db.repo.ProductRepository;
+import com.axelor.apps.hr.db.ExpenseLine;
+import com.axelor.db.JPA;
 import com.axelor.db.Model;
+import com.axelor.db.mapper.Mapper;
+import com.axelor.db.mapper.Property;
 import com.axelor.inject.Beans;
 import com.axelor.meta.db.MetaFile;
 import com.axelor.meta.db.repo.MetaFileRepository;
@@ -13,6 +17,7 @@ import com.axelor.rpc.ActionResponse;
 import com.axelor.rpc.Context;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.softstream.service.ExpenseScanService;
+import com.softstream.service.ReceiptMatcher;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;
@@ -61,8 +66,14 @@ public class ExpenseScanController {
                   productId,
                   idOf(ctx, "expense"));
 
-      fill(response, draft, productId == null);
-      response.setNotify(summary(draft));
+      LOG.info(
+          "Scan IA : category='{}', paymentMethod='{}', currency='{}'",
+          text(draft, "category"),
+          text(draft, "paymentMethod"),
+          text(draft, "currency"));
+      List<String> unmatched =
+          fill(response, draft, productId == null, idOf(ctx, "paymentMode") == null);
+      response.setNotify(summary(draft, unmatched));
 
     } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
       response.setError(e.getMessage());
@@ -101,7 +112,9 @@ public class ExpenseScanController {
     return text.matches("\\d+") ? Long.valueOf(text) : null;
   }
 
-  private void fill(ActionResponse response, JsonNode draft, boolean productEmpty) {
+  private List<String> fill(
+      ActionResponse response, JsonNode draft, boolean productEmpty, boolean paymentEmpty) {
+    List<String> unmatched = new ArrayList<>();
     LocalDate date = date(draft, "expenseDate");
     if (date != null) response.setValue("expenseDate", date);
 
@@ -132,19 +145,82 @@ public class ExpenseScanController {
       if (currency != null) response.setValue("currency", currency);
     }
 
+    // Identifiants Axelor resolus par l'agent ; rapprochement local seulement en solution de repli
     String category = text(draft, "category");
-    if (productEmpty && category != null) {
-      Product product =
-          Beans.get(ProductRepository.class)
-              .all()
-              .filter("self.expense = true AND LOWER(self.name) LIKE LOWER(:q)")
-              .bind("q", "%" + category + "%")
-              .fetchOne();
-      if (product != null) response.setValue("expenseProduct", product);
+    if (productEmpty && (category != null || longValue(draft, "expenseProductId") != null)) {
+      Product product = null;
+      Long productId = longValue(draft, "expenseProductId");
+      if (productId != null) {
+        product = Beans.get(ProductRepository.class).find(productId);
+      }
+      if (product == null && category != null) {
+        List<Product> products =
+            Beans.get(ProductRepository.class).all().filter("self.expense = true").fetch();
+        product =
+            ReceiptMatcher.matchCategory(category, products, p -> p.getName() + " " + p.getCode());
+      }
+      if (product != null) {
+        response.setValue("expenseProduct", product);
+      } else if (category != null) {
+        unmatched.add("type de frais « " + category + " »");
+      }
+    }
+
+    String payment = text(draft, "paymentMethod");
+    if (paymentEmpty && (payment != null || longValue(draft, "paymentModeId") != null)) {
+      Model mode = resolvePaymentMode(longValue(draft, "paymentModeId"), payment);
+      if (mode != null) {
+        response.setValue("paymentMode", mode);
+      } else if (payment != null) {
+        unmatched.add("mode de paiement « " + payment + " »");
+      }
     }
 
     String comment = comment(draft);
     if (comment != null) response.setValue("comments", comment);
+    return unmatched;
+  }
+
+  /**
+   * Le champ paymentMode de la ligne peut pointer vers l'entité standard (PaymentMode) ou une entité
+   * personnalisée : on lit sa cible par réflexion Axelor plutôt que de la supposer.
+   */
+  @SuppressWarnings("unchecked")
+  private Model resolvePaymentMode(Long agentId, String payment) {
+    Property property = Mapper.of(ExpenseLine.class).getProperty("paymentMode");
+    if (property == null
+        || property.getTarget() == null
+        || !Model.class.isAssignableFrom(property.getTarget())) {
+      return null;
+    }
+    Class<? extends Model> target = (Class<? extends Model>) property.getTarget();
+    if (agentId != null) {
+      Model byId = findById(target, agentId);
+      if (byId != null) {
+        return byId;
+      }
+    }
+    if (payment == null) {
+      return null;
+    }
+    Mapper mapper = Mapper.of(target);
+    List<Model> modes = new ArrayList<>(fetchAll(target));
+    return ReceiptMatcher.matchPayment(
+        payment, modes, m -> field(mapper, m, "name") + " " + field(mapper, m, "code"));
+  }
+
+  private <T extends Model> T findById(Class<T> type, Long id) {
+    return JPA.find(type, id);
+  }
+
+  private <T extends Model> List<T> fetchAll(Class<T> type) {
+    return JPA.all(type).fetch();
+  }
+
+  private String field(Mapper mapper, Object bean, String name) {
+    if (mapper.getProperty(name) == null) return "";
+    Object value = mapper.get(bean, name);
+    return value == null ? "" : value.toString();
   }
 
   private String comment(JsonNode draft) {
@@ -159,12 +235,15 @@ public class ExpenseScanController {
     return parts.isEmpty() ? null : String.join(" - ", parts);
   }
 
-  private String summary(JsonNode draft) {
+  private String summary(JsonNode draft, List<String> unmatched) {
     StringBuilder sb = new StringBuilder("Scan IA terminé");
     if (draft.hasNonNull("confidence")) {
       sb.append(" (confiance ").append(Math.round(draft.get("confidence").asDouble() * 100)).append(" %)");
     }
     sb.append(" : vérifiez les champs avant de valider.");
+    if (!unmatched.isEmpty()) {
+      sb.append("\nNon reconnu, à choisir manuellement : ").append(String.join(", ", unmatched));
+    }
     appendList(sb, "À compléter", draft.path("missingFields"));
     appendList(sb, "Contrôles", draft.path("validationWarnings"));
     appendList(sb, "Politique de frais", draft.path("policyWarnings"));
@@ -183,6 +262,13 @@ public class ExpenseScanController {
     if (v.isMissingNode() || v.isNull()) return null;
     String s = v.asText().trim();
     return s.isEmpty() ? null : s;
+  }
+
+  private Long longValue(JsonNode node, String key) {
+    JsonNode v = node.path(key);
+    if (v.isMissingNode() || v.isNull()) return null;
+    long id = v.asLong(0);
+    return id > 0 ? id : null;
   }
 
   private BigDecimal decimal(JsonNode node, String key) {
