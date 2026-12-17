@@ -88,6 +88,14 @@
     </insert>
   </extend>
 
+   <extend target="//field[@name='justificationMetaFile']">
+      <insert position="after">
+        <button name="scanAiBtn" title="Scan IA" icon="fa-magic" colSpan="6"
+          showIf="justificationMetaFile"
+          onClick="action-softstream-expense-line-method-scan-ai"/>
+      </insert>
+    </extend>
+
 </form>
 
 
@@ -117,6 +125,9 @@
       method="computeUntaxedAndCompanyAmounts"/>
   </action-method>
 
-
+ <action-method name="action-softstream-expense-line-method-scan-ai">
+    <call class="com.softstream.web.ExpenseScanController" method="scan"/>
+  </action-method>
+  
 </object-views>
 

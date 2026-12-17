@@ -1,4 +1,4 @@
-package com.softstream.chatbot.web;
+package com.softstream.web;
 
 import com.axelor.apps.base.db.Currency;
 import com.axelor.apps.base.db.Product;
@@ -11,9 +11,10 @@ import com.axelor.rpc.ActionRequest;
 import com.axelor.rpc.ActionResponse;
 import com.axelor.rpc.Context;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.softstream.chatbot.service.ExpenseScanService;
+import com.softstream.service.ExpenseScanService;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Map;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class ExpenseScanController {
   public void scan(ActionRequest request, ActionResponse response) {
     Context ctx = request.getContext();
     try {
-      Long fileId = ContextUtil.id(ctx, "justificationMetaFile");
+      Long fileId = idOf(ctx, "justificationMetaFile");
       if (fileId == null) {
         response.setError("Joignez d'abord un justificatif (image ou PDF) dans le champ « Justification ».");
         return;
@@ -50,14 +51,14 @@ public class ExpenseScanController {
         return;
       }
 
-      Long productId = ContextUtil.id(ctx, "expenseProduct");
+      Long productId = idOf(ctx, "expenseProduct");
       JsonNode draft =
           Beans.get(ExpenseScanService.class)
               .scan(
                   file,
-                  ContextUtil.id(ctx, "employee"),
+                  idOf(ctx, "employee"),
                   productId,
-                  ContextUtil.id(ctx, "expense"));
+                  idOf(ctx, "expense"));
 
       fill(response, draft, productId == null);
       response.setNotify(summary(draft));
@@ -71,6 +72,24 @@ public class ExpenseScanController {
   }
 
   // ------------------------------------------------------------------
+
+  /** Lit un identifiant dans le contexte : champ « $nom » ou « nom », valeur simple ou objet {id}. */
+  @SuppressWarnings("unchecked")
+  private static Long idOf(Context ctx, String name) {
+    Object value = ctx.get("$" + name);
+    if (value == null) {
+      value = ctx.get(name);
+    }
+    if (value == null) {
+      return null;
+    }
+    if (value instanceof Map) {
+      Object id = ((Map<String, Object>) value).get("id");
+      return id == null ? null : Long.valueOf(id.toString());
+    }
+    String text = value.toString();
+    return text.isBlank() ? null : Long.valueOf(text);
+  }
 
   private void fill(ActionResponse response, JsonNode draft, boolean productEmpty) {
     LocalDate date = date(draft, "expenseDate");

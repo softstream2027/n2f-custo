@@ -1,14 +1,11 @@
-package com.softstream.chatbot.service;
+package com.softstream.service;
 
 import com.axelor.auth.AuthUtils;
 import com.axelor.meta.MetaFiles;
 import com.axelor.meta.db.MetaFile;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import com.softstream.chatbot.db.ChatBotConfig;
-import com.softstream.chatbot.db.repo.ChatBotConfigRepository;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URI;
@@ -29,6 +26,9 @@ import org.slf4j.LoggerFactory;
  * Analyse d'un justificatif (ticket, facture) par l'agent IA : {@code POST /api/v1/expenses/scan}
  * (multipart). Le serveur Axelor appelle l'agent directement sur le réseau Docker : la clé API
  * n'est jamais envoyée au navigateur. L'agent ne crée rien (create=false) : il renvoie un brouillon.
+ *
+ * <p>Configuration (variables d'environnement du conteneur Axelor) : {@code AGENT_API_KEY}
+ * (obligatoire) et {@code AGENT_AI_URL} (optionnelle, défaut {@code http://n2f-agent-ai:3001}).
  */
 @Singleton
 public class ExpenseScanService {
@@ -53,8 +53,6 @@ public class ExpenseScanService {
   private static final HttpClient HTTP =
       HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
 
-  @Inject private ChatBotConfigRepository configRepo;
-
   /**
    * @return le noeud {@code draft} renvoyé par l'agent
    * @throws IllegalArgumentException fichier non analysable (message affichable à l'utilisateur)
@@ -65,14 +63,9 @@ public class ExpenseScanService {
       throw new IllegalStateException("Utilisateur non authentifié.");
     }
 
-    ChatBotConfig cfg = configRepo.all().filter("self.active = true").fetchOne();
-    if (cfg == null) {
-      throw new IllegalStateException("Aucune configuration ChatBot active.");
-    }
-    String apiKey = resolveApiKey(cfg);
+    String apiKey = env("AGENT_API_KEY");
     if (apiKey == null) {
-      throw new IllegalStateException(
-          "Clé API de l'agent manquante (champ « Clé API » de la configuration ou AGENT_API_KEY).");
+      throw new IllegalStateException("Clé API de l'agent manquante (variable AGENT_API_KEY).");
     }
 
     String fileName = metaFile.getFileName() != null ? metaFile.getFileName() : "justificatif";
@@ -84,7 +77,7 @@ public class ExpenseScanService {
 
     try {
       HttpRequest request =
-          HttpRequest.newBuilder(URI.create(resolveBaseUrl(cfg) + SCAN_ENDPOINT))
+          HttpRequest.newBuilder(URI.create(baseUrl() + SCAN_ENDPOINT))
               .timeout(READ_TIMEOUT)
               .header("Content-Type", "multipart/form-data; boundary=" + boundary)
               .header("Accept", "application/json")
@@ -189,20 +182,14 @@ public class ExpenseScanService {
     out.write(text.getBytes(StandardCharsets.UTF_8));
   }
 
-  private String resolveBaseUrl(ChatBotConfig cfg) {
-    String base =
-        cfg.getAgentAiServiceUrl() != null && !cfg.getAgentAiServiceUrl().isBlank()
-            ? cfg.getAgentAiServiceUrl().trim()
-            : DEFAULT_BASE_URL;
-    return base.replaceAll("/+$", "");
+  private String baseUrl() {
+    String base = env("AGENT_AI_URL");
+    return (base != null ? base : DEFAULT_BASE_URL).replaceAll("/+$", "");
   }
 
-  private String resolveApiKey(ChatBotConfig cfg) {
-    if (cfg.getApiKey() != null && !cfg.getApiKey().isBlank()) {
-      return cfg.getApiKey().trim();
-    }
-    String env = System.getenv("AGENT_API_KEY");
-    return env != null && !env.isBlank() ? env.trim() : null;
+  private String env(String name) {
+    String value = System.getenv(name);
+    return value != null && !value.isBlank() ? value.trim() : null;
   }
 
   private String errorMessageFor(int status) {
