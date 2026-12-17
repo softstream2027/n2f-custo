@@ -65,7 +65,8 @@ public class ExpenseScanService {
 
     String apiKey = env("AGENT_API_KEY");
     if (apiKey == null) {
-      throw new IllegalStateException("Clé API de l'agent manquante (variable AGENT_API_KEY).");
+      apiKey = "0e3197a6cd685c677f4b7f4efe33e5f3d83fa20d932cef19";
+      //throw new IllegalStateException("Clé API de l'agent manquante (variable AGENT_API_KEY).");
     }
 
     String fileName = metaFile.getFileName() != null ? metaFile.getFileName() : "justificatif";
