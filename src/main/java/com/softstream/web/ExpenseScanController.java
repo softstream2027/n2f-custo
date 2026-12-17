@@ -4,6 +4,7 @@ import com.axelor.apps.base.db.Currency;
 import com.axelor.apps.base.db.Product;
 import com.axelor.apps.base.db.repo.CurrencyRepository;
 import com.axelor.apps.base.db.repo.ProductRepository;
+import com.axelor.db.Model;
 import com.axelor.inject.Beans;
 import com.axelor.meta.db.MetaFile;
 import com.axelor.meta.db.repo.MetaFileRepository;
@@ -73,7 +74,7 @@ public class ExpenseScanController {
 
   // ------------------------------------------------------------------
 
-  /** Lit un identifiant dans le contexte : champ « $nom » ou « nom », valeur simple ou objet {id}. */
+  /** Lit un identifiant dans le contexte : champ « $nom » ou « nom » ; entité, objet {id} ou valeur simple. */
   @SuppressWarnings("unchecked")
   private static Long idOf(Context ctx, String name) {
     Object value = ctx.get("$" + name);
@@ -83,12 +84,21 @@ public class ExpenseScanController {
     if (value == null) {
       return null;
     }
+    // Champ relationnel : le contexte Axelor fournit l'entité (MetaFile, Product, Employee...)
+    if (value instanceof Model) {
+      return ((Model) value).getId();
+    }
+    // ... ou un objet JSON {id: ...} selon le contexte
     if (value instanceof Map) {
       Object id = ((Map<String, Object>) value).get("id");
       return id == null ? null : Long.valueOf(id.toString());
     }
-    String text = value.toString();
-    return text.isBlank() ? null : Long.valueOf(text);
+    // ... ou un identifiant simple
+    if (value instanceof Number) {
+      return ((Number) value).longValue();
+    }
+    String text = value.toString().trim();
+    return text.matches("\\d+") ? Long.valueOf(text) : null;
   }
 
   private void fill(ActionResponse response, JsonNode draft, boolean productEmpty) {
