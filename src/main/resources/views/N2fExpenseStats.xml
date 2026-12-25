@@ -42,7 +42,8 @@
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
+          AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
       GROUP BY e.employee.name
       ORDER BY e.employee.name
     ]]></dataset>
@@ -63,7 +64,8 @@
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
+          AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
       GROUP BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
       ORDER BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
     ]]></dataset>
@@ -84,7 +86,8 @@
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
+          AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
       GROUP BY self.expenseProduct.name
       ORDER BY self.expenseProduct.name
     ]]></dataset>
@@ -105,7 +108,8 @@
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect > 0
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
+          AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
       GROUP BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
       ORDER BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
     ]]></dataset>
