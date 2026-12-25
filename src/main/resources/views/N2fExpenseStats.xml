@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <object-views xmlns="http://axelor.com/xml/ns/object-views"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
 
   <menuitem name="n2f-stats-company" parent="expense-root" title="Statistiques société" action="n2f.stats.company" if="__user__.group?.code == 'Groupe N2F' || __user__.group?.name == 'Groupe N2F' || __user__.group?.code == 'admins'"/>
 
@@ -130,8 +130,7 @@
       <field name="employee" title="Utilisateur" type="reference" x-required="true"
         target="com.axelor.apps.hr.db.Employee"
         domain="self.user.activeCompany = __user__.activeCompany"/>
-      <field name="fromDate" title="Du" type="date" x-required="true"/>
-      <field name="toDate" title="Au" type="date" x-required="true"/>
+      <field name="year" title="Année" type="integer" x-required="true"/>
     </search-fields>
     <dataset type="jpql"><![CDATA[
       SELECT FUNCTION('to_char', self.expenseDate, 'YYYY-MM') AS _month, SUM(self.companyTotalAmount) AS _amount
@@ -139,7 +138,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.statusSelect NOT IN (5, 6) AND e.employee = :employee
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND YEAR(self.expenseDate) = :year
       GROUP BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
       ORDER BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
     ]]></dataset>
@@ -156,8 +155,7 @@
       <field name="employee" title="Utilisateur" type="reference" x-required="true"
         target="com.axelor.apps.hr.db.Employee"
         domain="self.user.activeCompany = __user__.activeCompany"/>
-      <field name="fromDate" title="Du" type="date" x-required="true"/>
-      <field name="toDate" title="Au" type="date" x-required="true"/>
+      <field name="year" title="Année" type="integer" x-required="true"/>
     </search-fields>
     <dataset type="jpql"><![CDATA[
       SELECT self.expenseProduct.name AS _category, SUM(self.companyTotalAmount) AS _amount
@@ -165,7 +163,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.statusSelect NOT IN (5, 6) AND e.employee = :employee
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND YEAR(self.expenseDate) = :year
       GROUP BY self.expenseProduct.name
       ORDER BY self.expenseProduct.name
     ]]></dataset>
@@ -182,8 +180,7 @@
       <field name="employee" title="Utilisateur" type="reference" x-required="true"
         target="com.axelor.apps.hr.db.Employee"
         domain="self.user.activeCompany = __user__.activeCompany"/>
-      <field name="fromDate" title="Du" type="date" x-required="true"/>
-      <field name="toDate" title="Au" type="date" x-required="true"/>
+      <field name="year" title="Année" type="integer" x-required="true"/>
     </search-fields>
     <dataset type="jpql"><![CDATA[
       SELECT CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END AS _status, SUM(self.companyTotalAmount) AS _amount
@@ -191,7 +188,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.statusSelect > 0 AND e.employee = :employee
-        AND self.expenseDate BETWEEN :fromDate AND :toDate
+        AND YEAR(self.expenseDate) = :year
       GROUP BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
       ORDER BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
     ]]></dataset>
