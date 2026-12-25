@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+  <menuitem name="n2f-stats-company" parent="expense-root" title="Statistiques société" action="n2f.stats.company" if="__user__.group?.code == 'Groupe N2F' || __user__.group?.name == 'Groupe N2F' || __user__.group?.code == 'admins'"/>
+
+  <action-view name="n2f.stats.company" title="Statistiques société">
+    <view type="dashboard" name="n2f-dashboard-company"/>
+  </action-view>
+
+  <dashboard name="n2f-dashboard-company" title="Statistiques société">
+    <dashlet action="n2f.chart.company.employee" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.company.month" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.company.category" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.company.status" colSpan="6" height="400" canSearch="true"/>
+  </dashboard>
+
+  <action-view name="n2f.chart.company.employee" title="Par utilisateur">
+    <view type="chart" name="chart.n2f.company.employee"/>
+  </action-view>
+
+  <chart name="chart.n2f.company.employee" title="Par utilisateur">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT e.employee.name AS _employee, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6)
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY e.employee.name
+      ORDER BY e.employee.name
+    ]]></dataset>
+    <category key="_employee" type="text" title="Utilisateur"/>
+    <series key="_amount" type="hbar" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.company.month" title="Par mois">
+    <view type="chart" name="chart.n2f.company.month"/>
+  </action-view>
+
+  <chart name="chart.n2f.company.month" title="Par mois">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT FUNCTION('to_char', self.expenseDate, 'YYYY-MM') AS _month, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6)
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+      ORDER BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+    ]]></dataset>
+    <category key="_month" type="text" title="Mois"/>
+    <series key="_amount" type="bar" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.company.category" title="Par catégorie">
+    <view type="chart" name="chart.n2f.company.category"/>
+  </action-view>
+
+  <chart name="chart.n2f.company.category" title="Par catégorie">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT self.expenseProduct.name AS _category, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6)
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY self.expenseProduct.name
+      ORDER BY self.expenseProduct.name
+    ]]></dataset>
+    <category key="_category" type="text" title="Catégorie"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.company.status" title="Par statut">
+    <view type="chart" name="chart.n2f.company.status"/>
+  </action-view>
+
+  <chart name="chart.n2f.company.status" title="Par statut">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END AS _status, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect > 0
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+      ORDER BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+    ]]></dataset>
+    <category key="_status" type="text" title="Statut"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+
+  <menuitem name="n2f-stats-user" parent="expense-root" title="Statistiques par utilisateur" action="n2f.stats.user" if="__user__.group?.code == 'Groupe N2F' || __user__.group?.name == 'Groupe N2F' || __user__.group?.code == 'admins'"/>
+
+  <action-view name="n2f.stats.user" title="Statistiques par utilisateur">
+    <view type="dashboard" name="n2f-dashboard-user"/>
+  </action-view>
+
+  <dashboard name="n2f-dashboard-user" title="Statistiques par utilisateur">
+    <dashlet action="n2f.chart.user.month" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.user.category" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.user.status" colSpan="6" height="400" canSearch="true"/>
+  </dashboard>
+
+  <action-view name="n2f.chart.user.month" title="Par mois">
+    <view type="chart" name="chart.n2f.user.month"/>
+  </action-view>
+
+  <chart name="chart.n2f.user.month" title="Par mois">
+    <search-fields>
+      <field name="employee" title="Utilisateur" type="reference" x-required="true"
+        target="com.axelor.apps.hr.db.Employee"
+        domain="self.user.activeCompany = __user__.activeCompany"/>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT FUNCTION('to_char', self.expenseDate, 'YYYY-MM') AS _month, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6) AND e.employee = :employee
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+      ORDER BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+    ]]></dataset>
+    <category key="_month" type="text" title="Mois"/>
+    <series key="_amount" type="bar" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.user.category" title="Par catégorie">
+    <view type="chart" name="chart.n2f.user.category"/>
+  </action-view>
+
+  <chart name="chart.n2f.user.category" title="Par catégorie">
+    <search-fields>
+      <field name="employee" title="Utilisateur" type="reference" x-required="true"
+        target="com.axelor.apps.hr.db.Employee"
+        domain="self.user.activeCompany = __user__.activeCompany"/>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT self.expenseProduct.name AS _category, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6) AND e.employee = :employee
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY self.expenseProduct.name
+      ORDER BY self.expenseProduct.name
+    ]]></dataset>
+    <category key="_category" type="text" title="Catégorie"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.user.status" title="Par statut">
+    <view type="chart" name="chart.n2f.user.status"/>
+  </action-view>
+
+  <chart name="chart.n2f.user.status" title="Par statut">
+    <search-fields>
+      <field name="employee" title="Utilisateur" type="reference" x-required="true"
+        target="com.axelor.apps.hr.db.Employee"
+        domain="self.user.activeCompany = __user__.activeCompany"/>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END AS _status, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect > 0 AND e.employee = :employee
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+      ORDER BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+    ]]></dataset>
+    <category key="_status" type="text" title="Statut"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+
+  <menuitem name="n2f-stats-mine" parent="expense-root" title="Mes statistiques" action="n2f.stats.mine"/>
+
+  <action-view name="n2f.stats.mine" title="Mes statistiques">
+    <view type="dashboard" name="n2f-dashboard-mine"/>
+  </action-view>
+
+  <dashboard name="n2f-dashboard-mine" title="Mes statistiques">
+    <dashlet action="n2f.chart.mine.month" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.mine.category" colSpan="6" height="400" canSearch="true"/>
+    <dashlet action="n2f.chart.mine.status" colSpan="6" height="400" canSearch="true"/>
+  </dashboard>
+
+  <action-view name="n2f.chart.mine.month" title="Par mois">
+    <view type="chart" name="chart.n2f.mine.month"/>
+  </action-view>
+
+  <chart name="chart.n2f.mine.month" title="Par mois">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT FUNCTION('to_char', self.expenseDate, 'YYYY-MM') AS _month, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6) AND e.employee.user = :__user__
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+      ORDER BY FUNCTION('to_char', self.expenseDate, 'YYYY-MM')
+    ]]></dataset>
+    <category key="_month" type="text" title="Mois"/>
+    <series key="_amount" type="bar" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.mine.category" title="Par catégorie">
+    <view type="chart" name="chart.n2f.mine.category"/>
+  </action-view>
+
+  <chart name="chart.n2f.mine.category" title="Par catégorie">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT self.expenseProduct.name AS _category, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect NOT IN (5, 6) AND e.employee.user = :__user__
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY self.expenseProduct.name
+      ORDER BY self.expenseProduct.name
+    ]]></dataset>
+    <category key="_category" type="text" title="Catégorie"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+  <action-view name="n2f.chart.mine.status" title="Par statut">
+    <view type="chart" name="chart.n2f.mine.status"/>
+  </action-view>
+
+  <chart name="chart.n2f.mine.status" title="Par statut">
+    <search-fields>
+      <field name="fromDate" title="Du" type="date" x-required="true"/>
+      <field name="toDate" title="Au" type="date" x-required="true"/>
+    </search-fields>
+    <dataset type="jpql"><![CDATA[
+      SELECT CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END AS _status, SUM(self.companyTotalAmount) AS _amount
+      FROM Expense e, ExpenseLine self
+      WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
+        AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.statusSelect > 0 AND e.employee.user = :__user__
+        AND self.expenseDate BETWEEN :fromDate AND :toDate
+      GROUP BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+      ORDER BY CASE e.statusSelect WHEN 1 THEN 'Brouillon' WHEN 2 THEN 'En attente' WHEN 3 THEN 'Validée' WHEN 4 THEN 'Remboursée' WHEN 5 THEN 'Refusée' ELSE 'Annulée' END
+    ]]></dataset>
+    <category key="_status" type="text" title="Statut"/>
+    <series key="_amount" type="pie" title="Montant TTC"/>
+  </chart>
+
+</object-views>
