@@ -11,11 +11,11 @@
 
   <dashboard name="n2f-dashboard" title="Statistiques" onInit="action-n2f-stats-default-dates">
     <search-fields>
-      <field name="employee" title="Utilisateur" type="reference"
+      <field name="employee" title="Utilisateur" colSpan="4" type="reference"
         target="com.axelor.apps.hr.db.Employee"
         domain="self.user.activeCompany IN (SELECT u.activeCompany FROM User u WHERE u = :__user__) AND (self.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))"/>
-      <field name="fromDate" title="Du" type="date" x-required="true"/>
-      <field name="toDate" title="Au" type="date" x-required="true"/>
+      <field name="fromDate" title="Du" colSpan="4" type="date" x-required="true"/>
+      <field name="toDate" title="Au" colSpan="4" type="date" x-required="true"/>
     </search-fields>
     <dashlet action="n2f.chart.stats.employee" colSpan="6" height="400"/>
     <dashlet action="n2f.chart.stats.month" colSpan="6" height="400"/>
@@ -39,6 +39,7 @@
       FROM Expense e, ExpenseLine self
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.employee.user.activeCompany = e.company
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
@@ -61,6 +62,7 @@
       FROM Expense e, ExpenseLine self
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.employee.user.activeCompany = e.company
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
@@ -83,6 +85,7 @@
       FROM Expense e, ExpenseLine self
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.employee.user.activeCompany = e.company
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect NOT IN (5, 6)
@@ -105,6 +108,7 @@
       FROM Expense e, ExpenseLine self
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
+        AND e.employee.user.activeCompany = e.company
         AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.statusSelect > 0
