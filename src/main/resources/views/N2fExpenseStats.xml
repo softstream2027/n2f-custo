@@ -3,7 +3,7 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
 
-  <menuitem name="n2f-stats" parent="expense-root" title="Statistiques" action="n2f.stats"/>
+  <menuitem name="n2f-stats"  title="Statistiques" action="n2f.stats"/>
 
   <action-view name="n2f.stats" title="Statistiques">
     <view type="dashboard" name="n2f-dashboard"/>
