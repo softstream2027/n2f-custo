@@ -19,8 +19,7 @@
 <extend target="//field[@name='projectTask']">  <attribute name="hidden"  value="true"/>   </extend>
 <extend target="//field[@name='site']">  <attribute name="hidden"  value="true"/>   </extend>
 <extend target="//field[@name='analyticDistributionTemplate']">  <attribute name="hidden"  value="true"/>   </extend>
-<extend target="//field[@name='statusSelect']">  <attribute name="hidden"  value="true"/>   </extend>
-
+ 
  <extend target="//field[@name='totalTax']">
     <attribute name="readonlyIf" value="true"/>
   </extend>
@@ -56,9 +55,7 @@
   <extend target="//field[@name='analyticDistributionTemplate']">
     <attribute name="hidden" value="true"/>
   </extend>
-  <extend target="//field[@name='statusSelect']">
-    <attribute name="hidden" value="true"/>
-  </extend>
+ 
 
   <extend target="//field[@name='expenseDate']">
       <insert position="after">
