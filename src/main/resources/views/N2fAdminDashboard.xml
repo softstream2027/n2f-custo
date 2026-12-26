@@ -42,7 +42,7 @@
     <field name="localization" title="Localisation"/>
     <field name="activateOn" title="Activé le"/>
     <field name="expiresOn" title="Expire le"/>
-    <field name="partner.mobilePhone" title="Mobile"/>
+    <field name="mobilePhone" title="Mobile"/>
   </grid>
 
 </object-views>
