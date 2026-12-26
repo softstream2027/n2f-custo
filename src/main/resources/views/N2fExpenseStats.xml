@@ -7,15 +7,18 @@
 
   <action-view name="n2f.stats" title="Statistiques">
     <view type="dashboard" name="n2f-dashboard"/>
+    <context name="_companyId" expr="eval: __user__.activeCompany?.id"/>
   </action-view>
 
   <dashboard name="n2f-dashboard" title="Statistiques" onInit="action-n2f-stats-default-dates">
     <search-fields>
-      <field name="employee" title="Utilisateur" colSpan="4" type="reference"
+      <field name="company" title="Société" colSpan="3" type="reference"
+        target="com.axelor.apps.base.db.Company"/>
+      <field name="employee" title="Utilisateur" colSpan="3" type="reference"
         target="com.axelor.apps.hr.db.Employee"
-        domain="self.user.activeCompany IN (SELECT u.activeCompany FROM User u WHERE u = :__user__) AND (self.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))"/>
-      <field name="fromDate" title="Du" colSpan="4" type="date" x-required="true"/>
-      <field name="toDate" title="Au" colSpan="4" type="date" x-required="true"/>
+        domain="self.user.activeCompany IN (SELECT u.activeCompany FROM User u WHERE u = :__user__) AND (self.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))"/>
+      <field name="fromDate" title="Du" colSpan="3" type="date" x-required="true"/>
+      <field name="toDate" title="Au" colSpan="3" type="date" x-required="true"/>
     </search-fields>
     <dashlet action="n2f.chart.stats.employee" colSpan="6" height="400"/>
     <dashlet action="n2f.chart.stats.month" colSpan="6" height="400"/>
@@ -25,6 +28,8 @@
 
   <!-- 1er janvier et 31 décembre de l'année en cours -->
   <action-attrs name="action-n2f-stats-default-dates">
+    <attribute name="value" for="company" expr="eval: __user__.activeCompany"/>
+    <attribute name="readonly" for="company" expr="true"/>
     <attribute name="value" for="fromDate" expr="eval: __date__.withDayOfYear(1)"/>
     <attribute name="value" for="toDate" expr="eval: __date__.withMonth(12).withDayOfMonth(31)"/>
   </action-attrs>
@@ -40,8 +45,9 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
+        AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
         AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
           AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
@@ -63,8 +69,9 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
+        AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
         AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
           AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
@@ -86,8 +93,9 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
+        AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
         AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
           AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
@@ -109,8 +117,9 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F', 'admins') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
+        AND e.company.id = :_companyId
         AND e.statusSelect > 0
         AND self.expenseDate BETWEEN COALESCE(CAST(:fromDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 1, 1) AS date))
           AND COALESCE(CAST(:toDate AS date), CAST(FUNCTION('make_date', CAST(YEAR(CURRENT_DATE) AS integer), 12, 31) AS date))
