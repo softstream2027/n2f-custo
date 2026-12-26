@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <object-views xmlns="http://axelor.com/xml/ns/object-views"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
 
-  <menuitem name="n2f-admin-overview" title="Sociétés et utilisateurs" action="n2f.admin.overview" groups="admins"/>
+  <menuitem name="n2f-admin-overview" title="Sociétés et utilisateurs" action="n2f.admin.overview" />
 
-  <action-view name="n2f.admin.overview" title="Sociétés et utilisateurs" groups="admins">
+  <action-view name="n2f.admin.overview" title="Sociétés et utilisateurs" >
     <view type="dashboard" name="n2f-admin-dashboard"/>
   </action-view>
 
@@ -14,7 +14,7 @@
     <dashlet action="n2f.admin.users" colSpan="12" height="500"/>
   </dashboard>
 
-  <action-view name="n2f.admin.companies" title="Sociétés" model="com.axelor.apps.base.db.Company" groups="admins">
+  <action-view name="n2f.admin.companies" title="Sociétés" model="com.axelor.apps.base.db.Company" >
     <view type="grid" name="n2f-admin-company-grid"/>
     <view type="form" name="company-form"/>
   </action-view>
@@ -28,7 +28,7 @@
     <field name="managerNames" title="Responsable"/>
   </grid>
 
-  <action-view name="n2f.admin.users" title="Utilisateurs" model="com.axelor.auth.db.User" groups="admins">
+  <action-view name="n2f.admin.users" title="Utilisateurs" model="com.axelor.auth.db.User" >
     <view type="grid" name="n2f-admin-user-grid"/>
     <view type="form" name="user-form"/>
   </action-view>
