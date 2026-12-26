@@ -68,3 +68,4 @@
 "perm.n2f.manager.MoveLine";"com.axelor.apps.account.db.MoveLine";"x";"x";"x";"";"";;
 "perm.mobile.hr.CurrencyConversionLine.r";"com.axelor.apps.base.db.CurrencyConversionLine";"x";"";"";"";"";"";""
 "perm.mobile.hr.HRConfig.r";"com.axelor.apps.hr.db.HRConfig";"x";"";"";"";"";"";""
+"perm.n2f.chaima.Company";"com.axelor.apps.base.db.Company";"x";"x";"";"";"";"self.id != ?";"1"
