@@ -17,7 +17,7 @@
         target="com.axelor.apps.base.db.Company"/>
       <field name="employee" title="Utilisateur" colSpan="3" type="reference"
         target="com.axelor.apps.hr.db.Employee"
-        domain="self.user.activeCompany IN (SELECT u.activeCompany FROM User u WHERE u = :__user__) AND (self.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))"/>
+        domain="self.user.activeCompany IN (SELECT u.activeCompany FROM User u WHERE u = :__user__) AND (self.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (upper(g.code) LIKE '%N2F%' )))"/>
       <field name="fromDate" title="Du" colSpan="3" type="date" x-required="true"/>
       <field name="toDate" title="Au" colSpan="3" type="date" x-required="true"/>
     </search-fields>
@@ -47,7 +47,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (upper(g.code) LIKE '%N2F%')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
@@ -71,7 +71,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (upper(g.code) LIKE '%N2F%')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
@@ -95,7 +95,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (upper(g.code) LIKE '%N2F%')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.company.id = :_companyId
         AND e.statusSelect NOT IN (5, 6)
@@ -119,7 +119,7 @@
       WHERE (self.expense.id = e.id OR self.kilometricExpense.id = e.id)
         AND e.company IN (SELECT u.activeCompany FROM User u WHERE u = :__user__)
         AND e.employee.user.activeCompany = e.company
-        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (g.code IN ('Groupe N2F') OR g.name = 'Groupe N2F')))
+        AND (e.employee.user = :__user__ OR EXISTS (SELECT a.id FROM User a LEFT JOIN a.group g WHERE a = :__user__ AND (upper(g.code) LIKE '%N2F%')))
         AND e.employee.id = COALESCE(:employee$id, e.employee.id)
         AND e.company.id = :_companyId
         AND e.statusSelect > 0
