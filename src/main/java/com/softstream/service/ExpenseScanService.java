@@ -5,7 +5,12 @@ import com.axelor.meta.MetaFiles;
 import com.axelor.meta.db.MetaFile;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.google.inject.Inject;
+import com.google.inject.Provider;
 import com.google.inject.Singleton;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URI;
@@ -23,12 +28,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Analyse d'un justificatif (ticket, facture) par l'agent IA : {@code POST /api/v1/expenses/scan}
- * (multipart). Le serveur Axelor appelle l'agent directement sur le réseau Docker : la clé API
- * n'est jamais envoyée au navigateur. L'agent ne crée rien (create=false) : il renvoie un brouillon.
+ * Analyse d'un justificatif par l'agent IA. La session Axelor de l'utilisateur courant est échangée
+ * contre un jeton court ({@code POST /auth/exchange}), puis le fichier est envoyé à
+ * {@code POST /api/receipts/scan} avec {@code Authorization: Bearer}. Aucune clé API.
  *
- * <p>Configuration (variables d'environnement du conteneur Axelor) : {@code AGENT_API_KEY}
- * (obligatoire) et {@code AGENT_AI_URL} (optionnelle, défaut {@code http://n2f-agent-ai:3001}).
+ * <p>Configuration : {@code AGENT_AI_URL} (optionnelle, défaut {@code http://n2f-agent-ai:3001}).
  */
 @Singleton
 public class ExpenseScanService {
@@ -36,9 +40,11 @@ public class ExpenseScanService {
   private static final Logger LOG = LoggerFactory.getLogger(ExpenseScanService.class);
 
   private static final String DEFAULT_BASE_URL = "http://n2f-agent-ai:3001";
-  private static final String SCAN_ENDPOINT = "/api/v1/expenses/scan";
+  private static final String EXCHANGE_ENDPOINT = "/auth/exchange";
+  private static final String SCAN_ENDPOINT = "/api/receipts/scan";
   private static final long MAX_FILE_BYTES = 10L * 1024 * 1024;
   private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
+  private static final Duration EXCHANGE_TIMEOUT = Duration.ofSeconds(20);
   private static final Duration READ_TIMEOUT = Duration.ofSeconds(120);
 
   private static final Map<String, String> MIME_BY_EXTENSION =
@@ -51,22 +57,29 @@ public class ExpenseScanService {
 
   private static final ObjectMapper MAPPER = new ObjectMapper();
   private static final HttpClient HTTP =
-      HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
+      HttpClient.newBuilder()
+          .version(HttpClient.Version.HTTP_1_1)
+          .connectTimeout(CONNECT_TIMEOUT)
+          .build();
+
+  private final Provider<HttpServletRequest> requestProvider;
+
+  @Inject
+  public ExpenseScanService(Provider<HttpServletRequest> requestProvider) {
+    this.requestProvider = requestProvider;
+  }
 
   /**
-   * @return le noeud {@code draft} renvoyé par l'agent
+   * Les identifiants sont conservés dans la signature pour les appelants existants ; le nouvel
+   * endpoint ne reçoit que le fichier.
+   *
+   * @return le brouillon de dépense
    * @throws IllegalArgumentException fichier non analysable (message affichable à l'utilisateur)
-   * @throws IllegalStateException agent indisponible ou mal configuré (message affichable)
+   * @throws IllegalStateException agent indisponible ou session refusée (message affichable)
    */
   public JsonNode scan(MetaFile metaFile, Long employeeId, Long expenseProductId, Long expenseId) {
     if (AuthUtils.getUser() == null) {
       throw new IllegalStateException("Utilisateur non authentifié.");
-    }
-
-    String apiKey = env("AGENT_API_KEY");
-    if (apiKey == null) {
-      apiKey = "0e3197a6cd685c677f4b7f4efe33e5f3d83fa20d932cef19";
-      //throw new IllegalStateException("Clé API de l'agent manquante (variable AGENT_API_KEY).");
     }
 
     String fileName = metaFile.getFileName() != null ? metaFile.getFileName() : "justificatif";
@@ -74,30 +87,25 @@ public class ExpenseScanService {
     byte[] bytes = readFile(metaFile);
 
     String boundary = "----n2f" + UUID.randomUUID();
-    byte[] body = buildMultipart(boundary, fileName, mime, bytes, employeeId, expenseProductId, expenseId);
+    byte[] body = buildMultipart(boundary, fileName, mime, bytes);
 
     try {
+      String token = exchangeSession();
+
       HttpRequest request =
           HttpRequest.newBuilder(URI.create(baseUrl() + SCAN_ENDPOINT))
               .timeout(READ_TIMEOUT)
               .header("Content-Type", "multipart/form-data; boundary=" + boundary)
               .header("Accept", "application/json")
-              .header("X-API-Key", apiKey)
+              .header("Authorization", "Bearer " + token)
               .POST(HttpRequest.BodyPublishers.ofByteArray(body))
               .build();
 
-      HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
-      int status = response.statusCode();
-      if (status < 200 || status >= 300) {
-        LOG.warn("Scan IA : HTTP {} - {}", status, abbreviate(response.body()));
-        throw new IllegalStateException(errorMessageFor(status));
+      JsonNode data = MAPPER.readTree(send(request, "scan")).path("data");
+      if (!data.isObject()) {
+        throw new IllegalStateException("Réponse de l'agent invalide : aucune donnée reçue.");
       }
-
-      JsonNode draft = MAPPER.readTree(response.body()).path("draft");
-      if (draft.isMissingNode() || draft.isNull()) {
-        throw new IllegalStateException("Réponse de l'agent invalide : aucun brouillon reçu.");
-      }
-      return draft;
+      return toDraft(data);
 
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -111,6 +119,71 @@ public class ExpenseScanService {
   }
 
   // ------------------------------------------------------------------
+
+  /** Échange la session Axelor de la requête en cours contre un jeton de l'agent. */
+  private String exchangeSession() throws IOException, InterruptedException {
+    HttpServletRequest current = requestProvider.get();
+    String cookies = current.getHeader("Cookie");
+    String csrf = current.getHeader("X-CSRF-Token");
+    if (csrf == null && current.getCookies() != null) {
+      for (Cookie cookie : current.getCookies()) {
+        if ("CSRF-TOKEN".equals(cookie.getName())) {
+          csrf = cookie.getValue();
+        }
+      }
+    }
+    if (cookies == null || csrf == null) {
+      throw new IllegalStateException("Session Axelor introuvable. Reconnectez-vous.");
+    }
+
+    HttpRequest request =
+        HttpRequest.newBuilder(URI.create(baseUrl() + EXCHANGE_ENDPOINT))
+            .timeout(EXCHANGE_TIMEOUT)
+            .header("Accept", "application/json")
+            .header("Cookie", cookies)
+            .header("X-CSRF-Token", csrf)
+            .POST(HttpRequest.BodyPublishers.noBody())
+            .build();
+
+    String token = MAPPER.readTree(send(request, "échange de session")).path("access_token").asText("");
+    if (token.isEmpty()) {
+      throw new IllegalStateException("Réponse de l'agent invalide : jeton absent.");
+    }
+    return token;
+  }
+
+  private String send(HttpRequest request, String step) throws IOException, InterruptedException {
+    HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
+    int status = response.statusCode();
+    if (status < 200 || status >= 300) {
+      LOG.warn("Agent IA, {} : HTTP {} - {}", step, status, abbreviate(response.body()));
+      throw new IllegalStateException(errorMessageFor(status, step));
+    }
+    return response.body();
+  }
+
+  /** Convertit le ReceiptForm de l'agent vers les noms de champs du brouillon. */
+  private ObjectNode toDraft(JsonNode data) {
+    ObjectNode draft = MAPPER.createObjectNode();
+    copy(data, draft, "expenseDate", "date", "expenseDate");
+    copy(data, draft, "totalAmount", "totalInclTax", "totalAmount");
+    copy(data, draft, "taxRate", "taxRate");
+    copy(data, draft, "currency", "currency");
+    copy(data, draft, "paymentMethod", "paymentMethod");
+    copy(data, draft, "description", "description");
+    copy(data, draft, "merchantName", "merchant", "merchantName");
+    copy(data, draft, "confidence", "confidence");
+    return draft;
+  }
+
+  private void copy(JsonNode from, ObjectNode to, String target, String... sources) {
+    for (String source : sources) {
+      if (from.hasNonNull(source)) {
+        to.set(target, from.get(source));
+        return;
+      }
+    }
+  }
 
   private byte[] readFile(MetaFile metaFile) {
     try {
@@ -139,23 +212,9 @@ public class ExpenseScanService {
     return mime;
   }
 
-  private byte[] buildMultipart(
-      String boundary,
-      String fileName,
-      String mime,
-      byte[] bytes,
-      Long employeeId,
-      Long expenseProductId,
-      Long expenseId) {
+  private byte[] buildMultipart(String boundary, String fileName, String mime, byte[] bytes) {
     try {
       ByteArrayOutputStream out = new ByteArrayOutputStream(bytes.length + 1024);
-      field(out, boundary, "create", "false");
-      field(out, boundary, "confirm", "false");
-      if (employeeId != null) field(out, boundary, "employeeId", String.valueOf(employeeId));
-      if (expenseProductId != null)
-        field(out, boundary, "expenseProductId", String.valueOf(expenseProductId));
-      if (expenseId != null) field(out, boundary, "expenseId", String.valueOf(expenseId));
-
       String safeName = fileName.replaceAll("[\"\\r\\n]", "_");
       write(
           out,
@@ -170,44 +229,31 @@ public class ExpenseScanService {
     }
   }
 
-  private void field(ByteArrayOutputStream out, String boundary, String name, String value)
-      throws IOException {
-    write(
-        out,
-        "--" + boundary + "\r\n"
-            + "Content-Disposition: form-data; name=\"" + name + "\"\r\n\r\n"
-            + value + "\r\n");
-  }
-
   private void write(ByteArrayOutputStream out, String text) throws IOException {
     out.write(text.getBytes(StandardCharsets.UTF_8));
   }
 
   private String baseUrl() {
-    String base = env("AGENT_AI_URL");
-    return (base != null ? base : DEFAULT_BASE_URL).replaceAll("/+$", "");
+    String value = System.getenv("AGENT_AI_URL");
+    String base = value != null && !value.isBlank() ? value.trim() : DEFAULT_BASE_URL;
+    return base.replaceAll("/+$", "");
   }
 
-  private String env(String name) {
-    String value = System.getenv(name);
-    return value != null && !value.isBlank() ? value.trim() : null;
-  }
-
-  private String errorMessageFor(int status) {
+  private String errorMessageFor(int status, String step) {
     switch (status) {
       case 400:
       case 415:
       case 422:
-        return "L'agent n'a pas pu lire ce justificatif. Essayez une photo plus nette.";
+        return "L'agent a rejeté la requête (" + step + ", HTTP " + status + ").";
       case 401:
       case 403:
-        return "Accès refusé par l'agent : vérifiez la clé API.";
+        return "Accès refusé par l'agent (" + step + ", HTTP " + status + "). Reconnectez-vous.";
       case 404:
-        return "Service de scan introuvable : vérifiez l'URL de l'agent.";
+        return "Service introuvable (" + step + ") : vérifiez l'URL de l'agent.";
       case 429:
         return "Limite du service d'IA atteinte. Réessayez dans une minute.";
       default:
-        return "L'agent a répondu par une erreur (HTTP " + status + ").";
+        return "L'agent a répondu par une erreur (" + step + ", HTTP " + status + ").";
     }
   }
 
