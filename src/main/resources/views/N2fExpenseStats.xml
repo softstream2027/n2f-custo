@@ -30,6 +30,7 @@
   <action-attrs name="action-n2f-stats-default-dates">
     <attribute name="value" for="company" expr="eval: __user__.activeCompany"/>
     <attribute name="readonly" for="company" expr="true"/>
+    <attribute name="value" for="employee" expr="eval: __user__.employee"/>
     <attribute name="value" for="fromDate" expr="eval: __date__.withDayOfYear(1)"/>
     <attribute name="value" for="toDate" expr="eval: __date__.withMonth(12).withDayOfMonth(31)"/>
   </action-attrs>
