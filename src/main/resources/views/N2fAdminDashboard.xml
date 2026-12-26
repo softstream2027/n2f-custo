@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+  <menuitem name="n2f-admin-overview" title="Sociétés et utilisateurs" action="n2f.admin.overview" groups="admins"/>
+
+  <action-view name="n2f.admin.overview" title="Sociétés et utilisateurs" groups="admins">
+    <view type="dashboard" name="n2f-admin-dashboard"/>
+  </action-view>
+
+  <dashboard name="n2f-admin-dashboard" title="Sociétés et utilisateurs">
+    <dashlet action="n2f.admin.companies" colSpan="12" height="350"/>
+    <dashlet action="n2f.admin.users" colSpan="12" height="500"/>
+  </dashboard>
+
+  <action-view name="n2f.admin.companies" title="Sociétés" model="com.axelor.apps.base.db.Company" groups="admins">
+    <view type="grid" name="n2f-admin-company-grid"/>
+    <view type="form" name="company-form"/>
+  </action-view>
+
+  <grid name="n2f-admin-company-grid" title="Sociétés" model="com.axelor.apps.base.db.Company"
+    orderBy="name" canNew="false" canDelete="false">
+    <field name="name" title="Nom"/>
+    <field name="code" title="Code"/>
+    <field name="currency" title="Devise"/>
+    <field name="localization" title="Localisation"/>
+    <field name="managerNames" title="Responsable"/>
+  </grid>
+
+  <action-view name="n2f.admin.users" title="Utilisateurs" model="com.axelor.auth.db.User" groups="admins">
+    <view type="grid" name="n2f-admin-user-grid"/>
+    <view type="form" name="user-form"/>
+  </action-view>
+
+  <grid name="n2f-admin-user-grid" title="Utilisateurs" model="com.axelor.auth.db.User"
+    orderBy="name" canNew="false" canDelete="false">
+    <field name="name" title="Nom"/>
+    <field name="code" title="Code"/>
+    <field name="email" title="E-mail"/>
+    <field name="activeCompany" title="Société"/>
+    <field name="localization" title="Localisation"/>
+    <field name="activateOn" title="Activé le"/>
+    <field name="expiresOn" title="Expire le"/>
+    <field name="partner.mobilePhone" title="Mobile"/>
+  </grid>
+
+</object-views>

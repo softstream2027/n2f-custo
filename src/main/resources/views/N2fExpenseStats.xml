@@ -8,6 +8,7 @@
   <action-view name="n2f.stats" title="Statistiques">
     <view type="dashboard" name="n2f-dashboard"/>
     <context name="_companyId" expr="eval: __user__.activeCompany?.id"/>
+     
   </action-view>
 
   <dashboard name="n2f-dashboard" title="Statistiques" onInit="action-n2f-stats-default-dates">

@@ -10,6 +10,12 @@
       <decimal name="maxAmount" title="Max amount" min="0"  />
 
 
+   <!-- Calculé à la lecture : utilisateurs actifs sur la société avec isBpmAdministrator -->
+    <string name="managerNames" title="Responsable" formula="true"><![CDATA[
+      (SELECT string_agg(u.name, ', ' ORDER BY u.name) FROM auth_user u
+        WHERE u.active_company = id AND u.is_bpm_administrator = true)
+    ]]></string>
+    
   </entity>
 
 </domain-models>
